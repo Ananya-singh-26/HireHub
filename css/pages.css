@@ -725,7 +725,7 @@
   right: var(--space-5);
 }
 .service-card h3 { font-size: var(--fs-lg); margin-bottom: var(--space-2); }
-.service-card p { font-size: var(--fs-sm); color: var(--color-text-muted); flex-grow: 1; }
+.service-card > div p { font-size: var(--fs-sm); color: var(--color-text-muted); flex-grow: 1; }
 .service-card .price {
   font-size: var(--fs-2xl);
   font-weight: var(--fw-extrabold);

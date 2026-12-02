@@ -206,23 +206,6 @@
         });
     }
 
-    /* ---------- Toast helper (used by newsletter / demo actions) ---------- */
-    window.showToast = function (message, type) {
-        var stack = document.querySelector('.toast-stack');
-        if (!stack) {
-            stack = document.createElement('div');
-            stack.className = 'toast-stack';
-            stack.setAttribute('role', 'status');
-            stack.setAttribute('aria-live', 'polite');
-            document.body.appendChild(stack);
-        }
-        var toast = document.createElement('div');
-        toast.className = 'toast ' + (type || 'success');
-        toast.textContent = message;
-        stack.appendChild(toast);
-        setTimeout(function () { toast.remove(); }, 4000);
-    };
-
     /* ---------- Boot ---------- */
     document.addEventListener('DOMContentLoaded', function () {
         injectPartial('header.html', 'header-placeholder')

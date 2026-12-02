@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" role="img" aria-label="HireHub app icon">
+  <rect width="108" height="108" fill="#ffffff"/>
+  <!-- Briefcase mark from the HireHub logo, scaled & centred -->
+  <g transform="translate(54 54) scale(0.85) translate(-66 -74)">
+    <rect x="18" y="48" width="96" height="72" rx="14" fill="#222247"/>
+    <path d="M48 48 V38 a10 10 0 0 1 10 -10 h16 a10 10 0 0 1 10 10 v10"
+          fill="none" stroke="#222247" stroke-width="9" stroke-linecap="round"/>
+    <g stroke="#ff8a3d" stroke-width="6" stroke-linecap="round">
+      <line x1="66" y1="84" x2="44" y2="68"/>
+      <line x1="66" y1="84" x2="88" y2="68"/>
+      <line x1="66" y1="84" x2="66" y2="106"/>
+    </g>
+    <g fill="#ffffff">
+      <circle cx="66" cy="84" r="11"/>
+      <circle cx="42" cy="66" r="7"/>
+      <circle cx="90" cy="66" r="7"/>
+      <circle cx="66" cy="108" r="7"/>
+    </g>
+    <circle cx="66" cy="84" r="4.5" fill="#222247"/>
+  </g>
+</svg>

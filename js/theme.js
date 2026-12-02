@@ -34,3 +34,24 @@ window.getTheme = function () {
   if (attr) return attr;
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 };
+
+/* ------------------------------------------------------------
+   Toast helper — tiny transient notification stack.
+   Lives here because this file loads in <head> on every page
+   (header pages, login and the dashboard all get it).
+   ------------------------------------------------------------ */
+window.showToast = function (message, type) {
+  var stack = document.querySelector('.toast-stack');
+  if (!stack) {
+    stack = document.createElement('div');
+    stack.className = 'toast-stack';
+    stack.setAttribute('role', 'status');
+    stack.setAttribute('aria-live', 'polite');
+    document.body.appendChild(stack);
+  }
+  var toast = document.createElement('div');
+  toast.className = 'toast ' + (type || 'success');
+  toast.textContent = message;
+  stack.appendChild(toast);
+  setTimeout(function () { toast.remove(); }, 4000);
+};

@@ -228,7 +228,7 @@
     flex-direction: row;
     gap: var(--space-8);
   }
-  .tabs-layout .tab-list { flex: 0 0 280px; }
+  .tabs-layout .tab-list-wrap { flex: 0 0 280px; }
   .tabs-layout .tab-panels { flex: 1; min-width: 0; }
 }
 
@@ -247,6 +247,7 @@
     flex-direction: column;
     overflow: visible;
   }
+  .tab-list .tab-btn { width: 100%; }  /* desktop: full-width rows */
 }
 
 .tab-btn {
@@ -254,7 +255,7 @@
   align-items: center;
   gap: var(--space-3);
   flex-shrink: 0;
-  width: 100%;
+  width: auto;               /* mobile: pill sized to content, scrolls */
   padding: 0.7rem 1rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
@@ -784,6 +785,7 @@
     flex: 0 0 auto;
     order: 3;
   }
+  .theme-toggle { order: 4; }
   /* Collapse search to icon button on small screens */
   .search-container form {
     padding: 0.35rem;
