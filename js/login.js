@@ -1,177 +1,279 @@
- // --- DOM Element Selection ---
-        const seekerBtn = document.getElementById('seeker-btn');
-        const recruiterBtn = document.getElementById('recruiter-btn');
-        
-        const loginFormContainer = document.getElementById('login-form-container');
-        const registerFormContainer = document.getElementById('register-form-container');
-        const loginForm = document.getElementById('login-form');
-        const registerForm = document.getElementById('register-form');
-        
-        const nameLabel = document.getElementById('name-label');
-        const nameInput = document.getElementById('register-name');
-        
-        const toggleLink = document.getElementById('toggle-link');
-        const toggleText = document.getElementById('toggle-text');
-        
-        const messageBox = document.getElementById('message-box');
-        
-        // --- Backend API URL ---
-        const API_URL = 'http://localhost:3001';
+/* ============================================================
+   HireHub — login / register page behaviour
+   ------------------------------------------------------------
+   Contracts preserved:
+   - POST http://localhost:3001/register  { name, email, password, role }
+   - POST http://localhost:3001/login     { email, password }
+   - localStorage 'authToken' stores the JWT
+   - recruiters → recruiter-dashboard.html (role decoded from
+     the JWT payload — the login API returns only the token)
+   - IDs: seeker-btn recruiter-btn login-form-container
+          register-form-container login-form register-form
+          name-label register-name register-email
+          register-password register-confirm-password
+          login-email login-password toggle-link toggle-text
+          message-box (.message-box .success / .error)
+   ============================================================ */
+(function () {
+    'use strict';
 
-        // --- State Management ---
-        let currentRole = 'seeker'; // 'seeker' or 'recruiter'
-        let isLoginView = true; // true for login, false for register
+    /* --- DOM elements --- */
+    var seekerBtn = document.getElementById('seeker-btn');
+    var recruiterBtn = document.getElementById('recruiter-btn');
 
-        // --- Functions ---
+    var loginFormContainer = document.getElementById('login-form-container');
+    var registerFormContainer = document.getElementById('register-form-container');
+    var loginForm = document.getElementById('login-form');
+    var registerForm = document.getElementById('register-form');
 
-        /**
-         * Displays a message to the user.
-         * @param {string} text - The message to display.
-         * @param {string} type - 'success' or 'error'.
-         */
-        function showMessage(text, type) {
-            messageBox.textContent = text;
-            messageBox.className = `message-box ${type}`; // Reset classes and add new ones
-            messageBox.style.display = 'block';
+    var nameLabel = document.getElementById('name-label');
+    var nameInput = document.getElementById('register-name');
+
+    var toggleLink = document.getElementById('toggle-link');
+    var toggleText = document.getElementById('toggle-text');
+
+    var messageBox = document.getElementById('message-box');
+
+    /* --- Backend API URL (unchanged) --- */
+    var API_URL = 'http://localhost:3001';
+
+    /* --- State --- */
+    var currentRole = 'seeker';   // 'seeker' | 'recruiter'
+    var isLoginView = true;       // true = login, false = register
+
+    /* ================= Helpers ================= */
+
+    function showMessage(text, type) {
+        messageBox.textContent = text;
+        messageBox.className = 'message-box ' + type;
+    }
+
+    function hideMessage() {
+        messageBox.textContent = '';
+        messageBox.className = 'message-box';
+    }
+
+    /* Inline field validation — adds .has-error to the wrapping .field */
+    function setFieldError(input, hasError, message) {
+        var field = input.closest('.field');
+        if (!field) return;
+        field.classList.toggle('has-error', hasError);
+        if (message) {
+            var err = field.querySelector('.field-error');
+            if (err) err.textContent = message;
         }
+    }
 
-        function hideMessage() {
-            messageBox.style.display = 'none';
+    function isEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    function clearErrors(form) {
+        form.querySelectorAll('.field.has-error').forEach(function (f) {
+            f.classList.remove('has-error');
+        });
+    }
+
+    function updateNameField() {
+        if (currentRole === 'seeker') {
+            nameLabel.textContent = 'Full Name';
+            nameInput.placeholder = 'Jane Doe';
+        } else {
+            nameLabel.textContent = 'Company Name';
+            nameInput.placeholder = 'Innovate Inc.';
         }
+    }
 
-        function updateNameField() {
-            if (currentRole === 'seeker') {
-                nameLabel.textContent = 'Full Name';
-                nameInput.placeholder = 'Jane Doe';
-            } else {
-                nameLabel.textContent = 'Company Name';
-                nameInput.placeholder = 'Innovate Inc.';
-            }
+    function switchRole(activeButton, inactiveButton) {
+        activeButton.classList.add('active');
+        activeButton.setAttribute('aria-pressed', 'true');
+        inactiveButton.classList.remove('active');
+        inactiveButton.setAttribute('aria-pressed', 'false');
+    }
+
+    function toggleForms() {
+        isLoginView = !isLoginView;
+        loginFormContainer.classList.toggle('active', isLoginView);
+        registerFormContainer.classList.toggle('active', !isLoginView);
+        hideMessage();
+        clearErrors(loginForm);
+        clearErrors(registerForm);
+
+        if (isLoginView) {
+            toggleText.innerHTML = 'Don\'t have an account? <a href="#" id="toggle-link">Sign up</a>';
+        } else {
+            toggleText.innerHTML = 'Already have an account? <a href="#" id="toggle-link">Sign in</a>';
         }
+        // The link above is recreated, so re-bind it
+        document.getElementById('toggle-link').addEventListener('click', handleToggleClick);
+    }
 
-        function switchRole(activeButton, inactiveButton) {
-            activeButton.classList.add('active');
-            inactiveButton.classList.remove('active');
+    function handleToggleClick(e) {
+        e.preventDefault();
+        toggleForms();
+    }
+
+    /* Decode JWT payload (role-based redirect) */
+    function decodeTokenRole(token) {
+        try {
+            var base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+            return JSON.parse(atob(base64)).role || null;
+        } catch (e) {
+            console.error('Failed to decode token:', e);
+            return null;
         }
+    }
 
-        function toggleForms() {
-            isLoginView = !isLoginView;
-            loginFormContainer.classList.toggle('active');
-            registerFormContainer.classList.toggle('active');
-            hideMessage(); // Hide any previous messages
+    /* ================= Event listeners ================= */
 
-            if (isLoginView) {
-                toggleText.innerHTML = `Don't have an account? <a href="#" id="toggle-link">Sign up</a>`;
-            } else {
-                toggleText.innerHTML = `Already have an account? <a href="#" id="toggle-link">Sign in</a>`;
-            }
-            document.getElementById('toggle-link').addEventListener('click', handleToggleClick);
+    seekerBtn.addEventListener('click', function () {
+        if (currentRole !== 'seeker') {
+            currentRole = 'seeker';
+            switchRole(seekerBtn, recruiterBtn);
+            updateNameField();
         }
-        
-        function handleToggleClick(e) {
+    });
+
+    recruiterBtn.addEventListener('click', function () {
+        if (currentRole !== 'recruiter') {
+            currentRole = 'recruiter';
+            switchRole(recruiterBtn, seekerBtn);
+            updateNameField();
+        }
+    });
+
+    toggleLink.addEventListener('click', handleToggleClick);
+
+    /* Password show / hide toggles */
+    document.querySelectorAll('.password-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = document.getElementById(btn.dataset.target);
+            if (!input) return;
+            var showing = input.type === 'text';
+            input.type = showing ? 'password' : 'text';
+            btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+            var icon = btn.querySelector('i');
+            if (icon) icon.className = showing ? 'far fa-eye' : 'far fa-eye-slash';
+        });
+    });
+
+    /* Social buttons — visual only */
+    document.querySelectorAll('.social-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
             e.preventDefault();
-            toggleForms();
+            window.showToast
+                ? window.showToast(btn.dataset.provider + ' sign-in is a demo.', 'success')
+                : showMessage(btn.dataset.provider + ' sign-in is a demo.', 'success');
+        });
+    });
+
+    /* ================= Registration ================= */
+
+    registerForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        hideMessage();
+        clearErrors(registerForm);
+
+        var name = document.getElementById('register-name').value.trim();
+        var email = document.getElementById('register-email').value.trim();
+        var password = document.getElementById('register-password').value;
+        var confirmPassword = document.getElementById('register-confirm-password').value;
+
+        /* Inline validation */
+        var valid = true;
+        if (!name) { setFieldError(nameInput, true); valid = false; }
+        if (!isEmail(email)) {
+            setFieldError(document.getElementById('register-email'), true);
+            valid = false;
         }
+        if (password.length < 8) {
+            setFieldError(document.getElementById('register-password'), true);
+            valid = false;
+        }
+        if (password !== confirmPassword) {
+            setFieldError(document.getElementById('register-confirm-password'), true,
+                'Passwords do not match.');
+            valid = false;
+        } else {
+            setFieldError(document.getElementById('register-confirm-password'), false);
+        }
+        if (!valid) return;
 
-        // --- Event Listeners ---
+        try {
+            var response = await fetch(API_URL + '/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: name, email: email, password: password, role: currentRole })
+            });
 
-        seekerBtn.addEventListener('click', () => {
-            if (currentRole !== 'seeker') {
-                currentRole = 'seeker';
-                switchRole(seekerBtn, recruiterBtn);
-                updateNameField();
+            var data = await response.json();
+
+            if (response.ok) {
+                showMessage(data.message, 'success');
+                registerForm.reset();
+                setTimeout(function () { toggleForms(); }, 1500);
+            } else {
+                showMessage(data.message || 'Registration failed.', 'error');
             }
-        });
+        } catch (error) {
+            showMessage('Could not connect to the server.', 'error');
+        }
+    });
 
-        recruiterBtn.addEventListener('click', () => {
-            if (currentRole !== 'recruiter') {
-                currentRole = 'recruiter';
-                switchRole(recruiterBtn, seekerBtn);
-                updateNameField();
-            }
-        });
+    /* ================= Login ================= */
 
-        toggleLink.addEventListener('click', handleToggleClick);
+    loginForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        hideMessage();
+        clearErrors(loginForm);
 
-        // --- Form Submission Logic ---
-        
-        registerForm.addEventListener('submit', async (e) => {
-            e.preventDefault(); // Prevent default form submission
-            hideMessage();
+        var email = document.getElementById('login-email').value.trim();
+        var password = document.getElementById('login-password').value;
 
-            const name = document.getElementById('register-name').value;
-            const email = document.getElementById('register-email').value;
-            const password = document.getElementById('register-password').value;
-            const confirmPassword = document.getElementById('register-confirm-password').value;
+        /* Inline validation */
+        var valid = true;
+        if (!isEmail(email)) {
+            setFieldError(document.getElementById('login-email'), true);
+            valid = false;
+        }
+        if (!password) {
+            setFieldError(document.getElementById('login-password'), true);
+            valid = false;
+        }
+        if (!valid) return;
 
-            if (password !== confirmPassword) {
-                showMessage('Passwords do not match.', 'error');
-                return;
-            }
+        try {
+            var response = await fetch(API_URL + '/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email, password: password })
+            });
 
-            try {
-                const response = await fetch(`${API_URL}/register`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name, email, password, role: currentRole })
-                });
+            var data = await response.json();
 
-                const data = await response.json();
+            if (response.ok) {
+                showMessage(data.message || 'Login successful!', 'success');
+                localStorage.setItem('authToken', data.token);
 
-                if (response.ok) {
-                    showMessage(data.message, 'success');
-                    registerForm.reset();
-                    setTimeout(() => { // Switch to login view after a short delay
-                        toggleForms();
-                    }, 1500);
+                /* Role-based redirect — decoded from the JWT since the
+                   login API response doesn't include the role field. */
+                var role = data.role || decodeTokenRole(data.token);
+                if (role === 'recruiter') {
+                    setTimeout(function () {
+                        window.location.href = 'recruiter-dashboard.html';
+                    }, 1000);
                 } else {
-                    showMessage(data.message, 'error');
+                    // Seeker dashboard not built yet — stay on the page
+                    console.log('Logged in as a seeker. Dashboard not yet created.');
                 }
-            } catch (error) {
-                showMessage('Could not connect to the server.', 'error');
+            } else {
+                showMessage(data.message || 'Invalid credentials.', 'error');
             }
-        });
+        } catch (error) {
+            showMessage('Could not connect to the server.', 'error');
+        }
+    });
 
-        loginForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            hideMessage();
-            
-            const email = document.getElementById('login-email').value;
-            const password = document.getElementById('login-password').value;
-
-            try {
-                const response = await fetch(`${API_URL}/login`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, password })
-                });
-
-                const data = await response.json();
-
-                if (response.ok) {
-                    showMessage(data.message, 'success');
-                    // Save the token for future authenticated requests
-                    localStorage.setItem('authToken', data.token);
-                    
-                    // --- REDIRECTION LOGIC ---
-                    // Redirect based on the role received from the server
-                    if (data.role === 'recruiter') {
-                        // Wait a moment for the user to see the success message
-                        setTimeout(() => {
-                            window.location.href = 'recruiter-dashboard.html';
-                        }, 1000); 
-                    } else {
-                        // You can add a redirect for seekers here later
-                        console.log("Logged in as a seeker. Dashboard not yet created.");
-                    }
-
-                } else {
-                    showMessage(data.message, 'error');
-                }
-            } catch (error) {
-                showMessage('Could not connect to the server.', 'error');
-            }
-        });
-
-        // --- Initial Setup ---
-        updateNameField();
+    /* ================= Initial setup ================= */
+    updateNameField();
+})();
