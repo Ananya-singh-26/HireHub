@@ -5,214 +5,438 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HireHub - Home</title>
+    <meta name="description" content="HireHub connects job seekers with employers. Search jobs, read company reviews and hire the best talent." />
 
-    <link rel="icon" href="assets/icons/fav_icon.png" type="image/png" />
+    <link rel="icon" href="assets/icons/HireHub-logo.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#222247" />
+    <link rel="manifest" href="manifest.json" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+    <!-- One font, loaded once, non-blocking -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/header.css" />
+    <!-- Design system -->
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+
+    <script src="js/theme.js"></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-    <!-- The header content from header.html will be loaded into this div by JavaScript. -->
+    <!-- Shared header injected here by js/header.js -->
     <div id="header-placeholder"></div>
 
-    <!-- The overlay for the mobile menu -->
-    <div class="overlay"></div>
-
-    <main>
+    <main id="main">
+        <!-- ============ Hero ============ -->
         <section class="hero">
             <div class="container">
                 <div class="hero-content">
                     <h1>Bridging Talent and Opportunity</h1>
-                    <p>Connect with your dream job or find the perfect candidate. HireHub makes hiring simple and
-                        effective.</p>
+                    <p class="lead">Connect with your dream job or find the perfect candidate. HireHub makes hiring
+                        simple and effective.</p>
 
                     <div class="hero-buttons">
-                        <button class="btn btn-primary">Find Jobs</button>
-                        <button class="btn btn-secondary">Post a Job</button>
+                        <a href="#featured-jobs" class="btn btn-lg btn-on-dark btn-primary">Find Jobs</a>
+                        <a href="recruiter-dashboard.html" class="btn btn-lg btn-on-dark btn-secondary">Post a Job</a>
                     </div>
 
-                    <div class="hero-features">
-                        <div class="feature">
-                            <i class="fas fa-search"></i>
-                            <h3>Smart Job Search</h3>
-                            <p>Find opportunities that match your skills and preferences</p>
+                    <!-- Job search — visual only, no search backend yet -->
+                    <form class="hero-search" action="#" role="search" aria-label="Job search">
+                        <div class="search-field">
+                            <i class="fas fa-briefcase" aria-hidden="true"></i>
+                            <label class="sr-only" for="hero-job-title">Job title or keyword</label>
+                            <input id="hero-job-title" type="text" placeholder="Job title or keyword" />
                         </div>
-                        <div class="feature">
-                            <i class="fas fa-users"></i>
-                            <h3>Connect Directly</h3>
-                            <p>Direct communication between employers and candidates</p>
+                        <div class="search-field">
+                            <i class="fas fa-location-dot" aria-hidden="true"></i>
+                            <label class="sr-only" for="hero-location">Location</label>
+                            <input id="hero-location" type="text" placeholder="City or remote" />
                         </div>
-                        <div class="feature">
-                            <i class="fas fa-chart-line"></i>
-                            <h3>Track Progress</h3>
-                            <p>Monitor your applications and hiring progress</p>
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </form>
+
+                    <div class="trust-stats">
+                        <div class="stat">
+                            <span class="number">15,000+</span>
+                            <span class="label">Jobs Posted</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">2.5M+</span>
+                            <span class="label">Job Seekers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">5,000+</span>
+                            <span class="label">Companies</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">98%</span>
+                            <span class="label">Satisfaction</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- <section class="moving-categories">
-            <div class="scroll-wrapper">
-                <div class="scroll-track">
-                    <span>Design</span>
-                    <span>Marketing</span>
-                    <span>Development</span>
-                    <span>Finance</span>
-                    <span>UI/UX</span>
-                    <span>Testing</span>
-                    <span>Data Science</span> -->
-                    <!-- Duplicate for infinite loop -->
-                    <!-- <span>Design</span>
-                    <span>Marketing</span>
-                    <span>Development</span>
-                    <span>Finance</span>
-                    <span>UI/UX</span>
-                    <span>Testing</span>
-                    <span>Data Science</span>
-                    <span>Design</span>
-                    <span>Marketing</span>
-                    <span>Development</span>
-                    <span>Finance</span>
-                    <span>UI/UX</span>
-                    <span>Testing</span>
-                    <span>Data Science</span>
+        <!-- ============ Categories ============ -->
+        <section class="section" aria-labelledby="categories-heading">
+            <div class="container">
+                <div class="section-header centered">
+                    <span class="eyebrow">Browse</span>
+                    <h2 id="categories-heading">Browse by Category</h2>
+                    <p>Jump straight to the roles that match your skills.</p>
                 </div>
-            </div>
-        </section> -->
-        <section class="job-grid">
-            <div class="card">
-                <h3 class="job-title">Senior Frontend Developer</h3>
-                <div class="company">InnovateX</div>
-                <div class="job-details">San Francisco, CA • Full-time</div>
-                <p class="job-description">Build next-gen user interfaces with React and TypeScript.</p>
-                <div class="job-tags">
-                    <span class="job-tag">React</span>
-                    <span class="job-tag">TypeScript</span>
-                    <span class="job-tag">Frontend</span>
+                <div class="category-chips">
+                    <a href="#featured-jobs" class="chip"><i class="fas fa-code" aria-hidden="true"></i> Development</a>
+                    <a href="#featured-jobs" class="chip"><i class="fas fa-pen-ruler" aria-hidden="true"></i> Design</a>
+                    <a href="#featured-jobs" class="chip"><i class="fas fa-chart-line" aria-hidden="true"></i> Marketing</a>
+                    <a href="#featured-jobs" class="chip"><i class="fas fa-coins" aria-hidden="true"></i> Finance</a>
+                    <a href="#featured-jobs" class="chip"><i class="fas fa-vial" aria-hidden="true"></i> Testing</a>
+                    <a href="#featured-jobs" class="chip"><i class="fas fa-brain" aria-hidden="true"></i> Data Science</a>
+                    <a href="#featured-jobs" class="chip"><i class="fas fa-headset" aria-hidden="true"></i> Customer Support</a>
                 </div>
-                <button class="apply-button">apply now</button>
-            </div>
-            <div class="card">
-                <h3 class="job-title">"Backend Developer (Python)</h3>
-                <div class="company">CodeCraft Solutions</div>
-                <div class="job-details">Bengaluru, KA • Full-time</div>
-                <p class="job-description">Design and implement scalable APIs and backend services using Django.</p>
-                <div class="job-tags">
-                    <span class="job-tag">Python</span>
-                    <span class="job-tag">Django</span>
-                    <span class="job-tag">REST APIs</span>
-                </div>
-                <button class="apply-button">apply now</button>
-            </div>
-            <div class="card">
-                <h3 class="job-title">UI/UX Designer</h3>
-                <div class="company">Creative Minds Agency</div>
-                <div class="job-details">New York, NY • Full-time</div>
-                <p class="job-description">Create intuitive and visually appealing user experiences for web and mobile applications.</p>
-                <div class="job-tags">
-                    <span class="job-tag">UI Design</span>
-                    <span class="job-tag">UX Research</span>
-                    <span class="job-tag">Figma</span>
-                </div>
-                <button class="apply-button">apply now</button>
-            </div>
-            <div class="card">
-                <h3 class="job-title">Data Scientist</h3>
-                <div class="company">Data Insights Corp</div>
-                <div class="job-details">Seattle, WA • Full-time</div>
-                <p class="job-description">Analyze complex datasets, build predictive models, and extract actionable insights.</p>
-                <div class="job-tags">
-                    <span class="job-tag">Machine Learning</span>
-                    <span class="job-tag">Python</span>
-                    <span class="job-tag">SQL</span>
-                </div>
-                <button class="apply-button">apply now</button>
-            </div>
-            <div class="card">
-                <h3 class="job-title">Marketing Specialist</h3>
-                <div class="company">Global Reach Marketing</div>
-                <div class="job-details">London, UK • Full-time</div>
-                <p class="job-description">Develop and execute digital marketing campaigns to increase brand awareness and lead generation.</p>
-                <div class="job-tags">
-                    <span class="job-tag">SEO</span>
-                    <span class="job-tag">Content Marketing</span>
-                    <span class="job-tag">Social Media</span>
-                </div>
-                <button class="apply-button">apply now</button>
-            </div>
-            <div class="card">
-                <h3 class="job-title">DevOps Engineer</h3>
-                <div class="company">CloudNative Solutions</div>
-                <div class="job-details">Austin, TX • Full-time</div>
-                <p class="job-description">Automate and manage infrastructure, CI/CD pipelines, and cloud deployments.</p>
-                <div class="job-tags">
-                    <span class="job-tag">AWS</span>
-                    <span class="job-tag">Docker</span>
-                    <span class="job-tag">Kubernetes</span>
-                </div>
-                <button class="apply-button">apply now</button>
             </div>
         </section>
-        
 
+        <!-- ============ Featured jobs ============ -->
+        <section class="section" id="featured-jobs" aria-labelledby="jobs-heading" style="background: var(--color-surface-alt);">
+            <div class="container">
+                <div class="section-header centered">
+                    <span class="eyebrow">Featured</span>
+                    <h2 id="jobs-heading">Featured Jobs</h2>
+                    <p>Fresh opportunities from companies hiring right now.</p>
+                </div>
+
+                <div class="job-grid">
+                    <!-- 1 -->
+                    <article class="card card-hover job-card">
+                        <div class="job-card-top">
+                            <div class="company-row">
+                                <span class="avatar" aria-hidden="true">I</span>
+                                <div>
+                                    <h3>Senior Frontend Developer</h3>
+                                    <div class="job-meta">InnovateX</div>
+                                </div>
+                            </div>
+                            <button class="save-btn" type="button" aria-pressed="false"
+                                aria-label="Save Senior Frontend Developer">
+                                <i class="far fa-bookmark" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="job-meta"><i class="fas fa-location-dot" aria-hidden="true"></i> San Francisco, CA
+                            &nbsp;•&nbsp; Full-time</div>
+                        <p class="job-desc">Build next-gen user interfaces with React and TypeScript.</p>
+                        <div class="job-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">Frontend</span>
+                        </div>
+                        <div class="job-footer">
+                            <span class="badge badge-success">Actively hiring</span>
+                            <button class="btn btn-sm btn-primary apply-button" type="button">Apply now</button>
+                        </div>
+                    </article>
+
+                    <!-- 2 (stray leading quote fixed) -->
+                    <article class="card card-hover job-card">
+                        <div class="job-card-top">
+                            <div class="company-row">
+                                <span class="avatar accent" aria-hidden="true">C</span>
+                                <div>
+                                    <h3>Backend Developer (Python)</h3>
+                                    <div class="job-meta">CodeCraft Solutions</div>
+                                </div>
+                            </div>
+                            <button class="save-btn" type="button" aria-pressed="false"
+                                aria-label="Save Backend Developer (Python)">
+                                <i class="far fa-bookmark" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="job-meta"><i class="fas fa-location-dot" aria-hidden="true"></i> Bengaluru, KA
+                            &nbsp;•&nbsp; Full-time</div>
+                        <p class="job-desc">Design and implement scalable APIs and backend services using Django.</p>
+                        <div class="job-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Django</span>
+                            <span class="tag">REST APIs</span>
+                        </div>
+                        <div class="job-footer">
+                            <span class="badge badge-primary">Remote friendly</span>
+                            <button class="btn btn-sm btn-primary apply-button" type="button">Apply now</button>
+                        </div>
+                    </article>
+
+                    <!-- 3 -->
+                    <article class="card card-hover job-card">
+                        <div class="job-card-top">
+                            <div class="company-row">
+                                <span class="avatar" aria-hidden="true">C</span>
+                                <div>
+                                    <h3>UI/UX Designer</h3>
+                                    <div class="job-meta">Creative Minds Agency</div>
+                                </div>
+                            </div>
+                            <button class="save-btn" type="button" aria-pressed="false"
+                                aria-label="Save UI/UX Designer">
+                                <i class="far fa-bookmark" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="job-meta"><i class="fas fa-location-dot" aria-hidden="true"></i> New York, NY
+                            &nbsp;•&nbsp; Full-time</div>
+                        <p class="job-desc">Create intuitive and visually appealing user experiences for web and mobile
+                            applications.</p>
+                        <div class="job-tags">
+                            <span class="tag">UI Design</span>
+                            <span class="tag">UX Research</span>
+                            <span class="tag">Figma</span>
+                        </div>
+                        <div class="job-footer">
+                            <span class="badge badge-warning">New</span>
+                            <button class="btn btn-sm btn-primary apply-button" type="button">Apply now</button>
+                        </div>
+                    </article>
+
+                    <!-- 4 -->
+                    <article class="card card-hover job-card">
+                        <div class="job-card-top">
+                            <div class="company-row">
+                                <span class="avatar accent" aria-hidden="true">D</span>
+                                <div>
+                                    <h3>Data Scientist</h3>
+                                    <div class="job-meta">Data Insights Corp</div>
+                                </div>
+                            </div>
+                            <button class="save-btn" type="button" aria-pressed="false" aria-label="Save Data Scientist">
+                                <i class="far fa-bookmark" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="job-meta"><i class="fas fa-location-dot" aria-hidden="true"></i> Seattle, WA
+                            &nbsp;•&nbsp; Full-time</div>
+                        <p class="job-desc">Analyze complex datasets, build predictive models, and extract actionable
+                            insights.</p>
+                        <div class="job-tags">
+                            <span class="tag">Machine Learning</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">SQL</span>
+                        </div>
+                        <div class="job-footer">
+                            <span class="badge badge-success">Actively hiring</span>
+                            <button class="btn btn-sm btn-primary apply-button" type="button">Apply now</button>
+                        </div>
+                    </article>
+
+                    <!-- 5 -->
+                    <article class="card card-hover job-card">
+                        <div class="job-card-top">
+                            <div class="company-row">
+                                <span class="avatar" aria-hidden="true">G</span>
+                                <div>
+                                    <h3>Marketing Specialist</h3>
+                                    <div class="job-meta">Global Reach Marketing</div>
+                                </div>
+                            </div>
+                            <button class="save-btn" type="button" aria-pressed="false"
+                                aria-label="Save Marketing Specialist">
+                                <i class="far fa-bookmark" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="job-meta"><i class="fas fa-location-dot" aria-hidden="true"></i> London, UK
+                            &nbsp;•&nbsp; Full-time</div>
+                        <p class="job-desc">Develop and execute digital marketing campaigns to increase brand awareness
+                            and lead generation.</p>
+                        <div class="job-tags">
+                            <span class="tag">SEO</span>
+                            <span class="tag">Content Marketing</span>
+                            <span class="tag">Social Media</span>
+                        </div>
+                        <div class="job-footer">
+                            <span class="badge badge-primary">Hybrid</span>
+                            <button class="btn btn-sm btn-primary apply-button" type="button">Apply now</button>
+                        </div>
+                    </article>
+
+                    <!-- 6 -->
+                    <article class="card card-hover job-card">
+                        <div class="job-card-top">
+                            <div class="company-row">
+                                <span class="avatar accent" aria-hidden="true">C</span>
+                                <div>
+                                    <h3>DevOps Engineer</h3>
+                                    <div class="job-meta">CloudNative Solutions</div>
+                                </div>
+                            </div>
+                            <button class="save-btn" type="button" aria-pressed="false" aria-label="Save DevOps Engineer">
+                                <i class="far fa-bookmark" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="job-meta"><i class="fas fa-location-dot" aria-hidden="true"></i> Austin, TX
+                            &nbsp;•&nbsp; Full-time</div>
+                        <p class="job-desc">Automate and manage infrastructure, CI/CD pipelines, and cloud deployments.
+                        </p>
+                        <div class="job-tags">
+                            <span class="tag">AWS</span>
+                            <span class="tag">Docker</span>
+                            <span class="tag">Kubernetes</span>
+                        </div>
+                        <div class="job-footer">
+                            <span class="badge badge-success">Actively hiring</span>
+                            <button class="btn btn-sm btn-primary apply-button" type="button">Apply now</button>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="text-center" style="margin-top: var(--space-10);">
+                    <a href="#" class="btn btn-secondary">View all jobs <i class="fas fa-arrow-right"
+                            aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ How it works ============ -->
+        <section class="section" aria-labelledby="how-heading">
+            <div class="container">
+                <div class="section-header centered">
+                    <span class="eyebrow">How it works</span>
+                    <h2 id="how-heading">Two sides, one platform</h2>
+                    <p>Whether you're hiring or getting hired, it takes just a few steps.</p>
+                </div>
+
+                <div class="how-grid">
+                    <div class="how-panel">
+                        <h3><span class="avatar round" aria-hidden="true"><i class="fas fa-user"></i></span> For Job
+                            Seekers</h3>
+                        <ol class="steps">
+                            <li>
+                                <div>
+                                    <strong>Create your profile</strong>
+                                    <span>Sign up as a seeker and tell us your skills and goals.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <strong>Search &amp; save jobs</strong>
+                                    <span>Browse featured roles and bookmark the ones you love.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <strong>Research companies</strong>
+                                    <span>Read anonymous reviews before you apply.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <strong>Apply &amp; track</strong>
+                                    <span>Apply in one click and follow your progress.</span>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="how-panel">
+                        <h3><span class="avatar round accent" aria-hidden="true"><i class="fas fa-building"></i></span>
+                            For Recruiters</h3>
+                        <ol class="steps">
+                            <li>
+                                <div>
+                                    <strong>Register as a recruiter</strong>
+                                    <span>Create your company account in under a minute.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <strong>Post a job</strong>
+                                    <span>Add a title and description from your dashboard.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <strong>Reach candidates</strong>
+                                    <span>Your listing appears in the featured jobs feed.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <strong>Hire the best</strong>
+                                    <span>Review applicants and make your offer.</span>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Company logos ============ -->
+        <section class="section" aria-labelledby="trusted-heading" style="background: var(--color-surface);">
+            <div class="container">
+                <div class="section-header centered">
+                    <h2 id="trusted-heading" class="muted" style="font-size: var(--fs-base); text-transform: uppercase; letter-spacing: 0.08em;">
+                        Trusted by teams at
+                    </h2>
+                </div>
+                <div class="logo-strip">
+                    <span class="company-logo">InnovateX</span>
+                    <span class="company-logo">CodeCraft</span>
+                    <span class="company-logo">Data Insights</span>
+                    <span class="company-logo">CloudNative</span>
+                    <span class="company-logo">Global Reach</span>
+                    <span class="company-logo">Creative Minds</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Final CTA ============ -->
+        <section class="section" aria-labelledby="cta-heading">
+            <div class="container">
+                <div class="cta-banner">
+                    <h2 id="cta-heading">Ready to take the next step?</h2>
+                    <p>Join millions of professionals finding their dream jobs — or post your first role and meet your
+                        next great hire today.</p>
+                    <div class="hero-buttons">
+                        <a href="login.html" class="btn btn-lg btn-on-dark btn-primary">Get Started Free</a>
+                        <a href="services.html" class="btn btn-lg btn-on-dark btn-secondary">Explore Services</a>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-     <footer>
-        <div class="footer-container">
-            <div class="footer-top">
-                <div class="footer-column brand">
-                    <h3 class="footer-logo">HireHub</h3>
-                    <p>Bridging Talent and Opportunity. Find your next career move or hire the best talent with us.</p>
-                </div>
-                <div class="footer-column">
-                    <h4>For Job Seekers</h4>
-                    <ul>
-                        <li><a href="#">Find Jobs</a></li>
-                        <li><a href="#">Create Resume</a></li>
-                        <li><a href="#">My Applications</a></li>
-                        <li><a href="#">Saved Jobs</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h4>For Employers</h4>
-                    <ul>
-                        <li><a href="#">Post a Job</a></li>
-                        <li><a href="#">Search Resumes</a></li>
-                        <li><a href="#">Company Profile</a></li>
-                        <li><a href="#">Hiring Solutions</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h4>Company</h4>
-                    <ul>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="#">Contact Us</a></li>
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Help/FAQ</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p class="copyright">&copy; 2025 HireHub. All rights reserved.</p>
-                <div class="social-icons">
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                </div>
-            </div>
-        </div>
-    </footer>
+    <!-- Shared footer injected here by js/header.js -->
+    <div id="footer-placeholder"></div>
 
-    <script src="js/scripts.js"></script>
     <script src="js/header.js"></script>
+    <script>
+        // Demo-only interactions: bookmark toggle + apply toast
+        document.addEventListener('click', function (e) {
+            var saveBtn = e.target.closest('.save-btn');
+            if (saveBtn) {
+                var pressed = saveBtn.getAttribute('aria-pressed') === 'true';
+                saveBtn.setAttribute('aria-pressed', String(!pressed));
+                var icon = saveBtn.querySelector('i');
+                if (icon) icon.className = pressed ? 'far fa-bookmark' : 'fas fa-bookmark';
+                return;
+            }
+
+            var applyBtn = e.target.closest('.apply-button');
+            if (applyBtn) {
+                window.showToast && window.showToast(
+                    'Applications are a demo — connect the backend to apply.', 'success');
+            }
+        });
+
+        // Hero search is visual only
+        document.querySelector('.hero-search').addEventListener('submit', function (e) {
+            e.preventDefault();
+            document.getElementById('featured-jobs').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
 </body>
 
 </html>
