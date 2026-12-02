@@ -1,232 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Recruiter Dashboard - HireHub</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* --- General & Reset --- */
-        body {
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            background-color: #f8fafc; /* slate-50 */
-            color: #334155; /* slate-700 */
-        }
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-        .container {
-            max-width: 80rem; /* 1280px */
-            margin-left: auto;
-            margin-right: auto;
-            padding-left: 1rem;
-            padding-right: 1rem;
-        }
-        @media (min-width: 640px) {
-            .container {
-                padding-left: 1.5rem;
-                padding-right: 1.5rem;
-            }
-        }
-        @media (min-width: 1024px) {
-            .container {
-                padding-left: 2rem;
-                padding-right: 2rem;
-            }
-        }
+    <meta name="description" content="HireHub recruiter dashboard — post jobs and manage your postings." />
 
-        /* --- Header --- */
-        .header {
-            background-color: #ffffff;
-            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-        }
-        .header .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 1rem;
-            padding-bottom: 1rem;
-        }
-        .header h1 {
-            font-size: 1.5rem; /* 24px */
-            font-weight: 700;
-            color: #1e293b; /* slate-800 */
-        }
-        .header nav a {
-            font-size: 0.875rem; /* 14px */
-            font-weight: 500;
-            color: #475569; /* slate-600 */
-            margin-left: 1rem;
-            transition: color 0.2s;
-        }
-        .header nav a:hover {
-            color: #2563eb; /* blue-600 */
-        }
-        .logout-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.5rem 1rem;
-            border: 1px solid transparent;
-            border-radius: 0.375rem; /* 6px */
-            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            font-size: 0.875rem; /* 14px */
-            font-weight: 500;
-            color: #ffffff;
-            background-color: #2563eb; /* blue-600 */
-            margin-left: 2rem;
-            transition: background-color 0.2s;
-        }
-        .logout-btn:hover {
-            background-color: #1d4ed8; /* blue-700 */
-        }
+    <link rel="icon" href="assets/icons/HireHub-logo.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#222247" />
+    <link rel="manifest" href="manifest.json" />
 
-        /* --- Main Content --- */
-        main {
-            padding-top: 2.5rem;
-            padding-bottom: 2.5rem;
-        }
-        .content-card {
-            background-color: #ffffff;
-            border-radius: 0.5rem; /* 8px */
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-            padding: 2rem;
-        }
-        .content-card h2 {
-            font-size: 1.875rem; /* 30px */
-            font-weight: 700;
-            color: #1e293b; /* slate-800 */
-            margin-top: 0;
-            margin-bottom: 0.5rem;
-        }
-        .content-card .subtitle {
-            color: #64748b; /* slate-500 */
-            margin-top: 0;
-            margin-bottom: 2rem;
-        }
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-        /* --- Post Job Form Area --- */
-        .form-area {
-            background-color: #f8fafc; /* slate-50 */
-            border: 1px solid #e2e8f0; /* slate-200 */
-            border-radius: 0.5rem; /* 8px */
-            padding: 1.5rem;
-        }
-        .form-area h3 {
-            font-size: 1.25rem; /* 20px */
-            font-weight: 600;
-            margin-top: 0;
-            margin-bottom: 0.25rem;
-        }
-        .form-area .form-subtitle {
-            color: #64748b; /* slate-500 */
-            margin-top: 0;
-            margin-bottom: 1.5rem;
-        }
-        .form-area form {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-        .form-area label {
-            display: block;
-            font-size: 0.875rem; /* 14px */
-            font-weight: 500;
-            margin-bottom: 0.25rem;
-        }
-        .form-area input,
-        .form-area textarea {
-            display: block;
-            width: 100%;
-            padding: 0.5rem 0.75rem;
-            border: 1px solid #cbd5e1; /* slate-300 */
-            border-radius: 0.375rem; /* 6px */
-            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            box-sizing: border-box;
-            font-family: inherit;
-        }
-        .form-area input:focus,
-        .form-area textarea:focus {
-            outline: 1px solid #3b82f6;
-            border-color: #3b82f6;
-        }
-        .post-job-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.75rem 1.5rem;
-            border: 1px solid transparent;
-            border-radius: 0.375rem; /* 6px */
-            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            font-size: 0.875rem; /* 14px */
-            font-weight: 500;
-            color: #ffffff;
-            background-color: #2563eb; /* blue-600 */
-            cursor: pointer;
-            transition: background-color 0.2s;
-            width: 100%;
-        }
-        @media (min-width: 640px) {
-            .post-job-btn {
-                width: auto;
-            }
-        }
-        .post-job-btn:hover {
-            background-color: #1d4ed8; /* blue-700 */
-        }
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
-    </style>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+
+    <script src="js/theme.js"></script>
 </head>
-<body>
 
-    <!-- Header -->
-    <header class="header">
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- ============ App header ============ -->
+    <header class="dashboard-header">
         <div class="container">
-            <h1>HireHub</h1>
-            <nav>
-                <a href="#">Dashboard</a>
-                <a href="#">Job Postings</a>
+            <a href="index.html" class="brand">
+                <img src="assets/icons/HireHub-logo.svg" alt="" />
+                HireHub
+            </a>
+            <nav aria-label="Dashboard">
+                <a href="#" aria-current="page">Dashboard</a>
+                <a href="#post-job">Post a Job</a>
+                <a href="#my-postings">Job Postings</a>
                 <a href="#">Applicants</a>
-                <a href="login.html" class="logout-btn">
-                    Logout
-                </a>
+                <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <a href="login.html" class="btn btn-primary btn-sm" id="logout-btn">Logout</a>
             </nav>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main>
+    <main id="main" class="dashboard-main">
         <div class="container">
-            <div class="content-card">
-                <h2>Welcome, Recruiter!</h2>
-                <p class="subtitle">Manage your job postings and review applicants here.</p>
-    
-                <!-- Action Area: Post a New Job -->
-                <div class="form-area">
-                    <h3>Post a New Job</h3>
-                    <p class="form-subtitle">Fill out the details below to find your next great hire.</p>
-                    
-                    <form>
-                        <div>
-                            <label for="job-title">Job Title</label>
-                            <input type="text" id="job-title" placeholder="e.g., Senior Software Engineer">
-                        </div>
-                        <div>
-                            <label for="job-description">Job Description</label>
-                            <textarea id="job-description" rows="4" placeholder="Describe the role and responsibilities..."></textarea>
-                        </div>
-                        <div>
-                            <button type="submit" class="post-job-btn">
-                                Post Job
-                            </button>
-                        </div>
-                    </form>
+            <!-- ============ Welcome ============ -->
+            <div class="welcome-row">
+                <div>
+                    <span class="eyebrow">Recruiter Dashboard</span>
+                    <h1>Welcome back!</h1>
+                    <p>Manage your job postings and review applicants here.</p>
                 </div>
+                <a href="#post-job" class="btn btn-primary">
+                    <i class="fas fa-plus" aria-hidden="true"></i> Post a New Job
+                </a>
+            </div>
+
+            <!-- ============ Stat cards (placeholder values) ============ -->
+            <div class="dashboard-stats" aria-label="Hiring stats">
+                <div class="dash-stat">
+                    <span class="icon" aria-hidden="true"><i class="fas fa-briefcase"></i></span>
+                    <div>
+                        <span class="value">0</span>
+                        <span class="label">Active Postings</span>
+                    </div>
+                </div>
+                <div class="dash-stat">
+                    <span class="icon accent" aria-hidden="true"><i class="fas fa-eye"></i></span>
+                    <div>
+                        <span class="value">0</span>
+                        <span class="label">Total Views</span>
+                    </div>
+                </div>
+                <div class="dash-stat">
+                    <span class="icon success" aria-hidden="true"><i class="fas fa-user-check"></i></span>
+                    <div>
+                        <span class="value">0</span>
+                        <span class="label">Applicants</span>
+                    </div>
+                </div>
+                <div class="dash-stat">
+                    <span class="icon" aria-hidden="true"><i class="fas fa-clock"></i></span>
+                    <div>
+                        <span class="value">—</span>
+                        <span class="label">Avg. Time to Hire</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-columns">
+                <!-- ============ Post a new job ============ -->
+                <section class="card" id="post-job" aria-labelledby="post-job-heading">
+                    <div class="panel-title">
+                        <h2 id="post-job-heading">Post a New Job</h2>
+                        <span class="badge badge-warning">Demo</span>
+                    </div>
+                    <p class="panel-subtitle">Fill out the details below to find your next great hire.</p>
+
+                    <form class="form-grid" novalidate>
+                        <div class="field">
+                            <label for="job-title">Job Title</label>
+                            <input type="text" id="job-title" name="job-title"
+                                placeholder="e.g., Senior Software Engineer" required />
+                            <span class="field-help">Candidates search by title — keep it clear and specific.</span>
+                        </div>
+
+                        <div class="form-grid two-col">
+                            <div class="field">
+                                <label for="job-location">Location</label>
+                                <input type="text" id="job-location" name="job-location"
+                                    placeholder="e.g., Bengaluru or Remote" />
+                                <span class="field-help">Optional — leave blank for remote.</span>
+                            </div>
+                            <div class="field">
+                                <label for="job-type">Employment Type</label>
+                                <select id="job-type" name="job-type">
+                                    <option value="full-time">Full-time</option>
+                                    <option value="part-time">Part-time</option>
+                                    <option value="contract">Contract</option>
+                                    <option value="internship">Internship</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="job-description">Job Description</label>
+                            <textarea id="job-description" name="job-description" rows="5"
+                                placeholder="Describe the role, responsibilities and requirements..."
+                                required></textarea>
+                            <span class="field-help">Tip: 3–5 short paragraphs with responsibilities and
+                                must-haves.</span>
+                        </div>
+
+                        <div class="field full-width">
+                            <label for="job-tags">Skills / Tags</label>
+                            <input type="text" id="job-tags" name="job-tags"
+                                placeholder="e.g., React, TypeScript, Remote" />
+                            <span class="field-help">Comma-separated — shown as chips on your listing.</span>
+                        </div>
+
+                        <div class="full-width" style="display:flex; gap: var(--space-3); flex-wrap: wrap;">
+                            <button type="submit" class="btn btn-primary">Post Job</button>
+                            <button type="reset" class="btn btn-secondary">Clear</button>
+                        </div>
+
+                        <p class="placeholder-note full-width">
+                            <i class="fas fa-circle-info" aria-hidden="true"></i>
+                            This form is a visual demo — connect it to the backend
+                            <code>POST /jobs</code> endpoint to publish listings.
+                        </p>
+                    </form>
+                </section>
+
+                <!-- ============ Your postings (empty state) ============ -->
+                <section class="card" id="my-postings" aria-labelledby="postings-heading">
+                    <div class="panel-title">
+                        <h2 id="postings-heading">Your Postings</h2>
+                    </div>
+                    <p class="panel-subtitle">Jobs you've published will appear here.</p>
+
+                    <div class="empty-state">
+                        <div class="empty-icon"><i class="fas fa-folder-open" aria-hidden="true"></i></div>
+                        <h3>No job postings yet</h3>
+                        <p>You haven't posted any jobs. Create your first listing and start meeting candidates.</p>
+                        <a href="#post-job" class="btn btn-primary">Post your first job</a>
+                    </div>
+                </section>
             </div>
         </div>
     </main>
 
+    <script>
+        // Theme toggle (same localStorage 'theme' contract as the navbar)
+        document.querySelector('.theme-toggle').addEventListener('click', function () {
+            var next = window.toggleTheme();
+            var icon = this.querySelector('i');
+            icon.className = next === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        });
+
+        // Set initial icon
+        (function () {
+            var icon = document.querySelector('.theme-toggle i');
+            icon.className = window.getTheme() === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        })();
+
+        // Logout — clears the auth token, then heads to login (same
+        // destination as before, now actually clearing the session)
+        document.getElementById('logout-btn').addEventListener('click', function (e) {
+            e.preventDefault();
+            localStorage.removeItem('authToken');
+            window.location.href = 'login.html';
+        });
+
+        // Post-job form is a visual demo — no backend wiring yet
+        document.querySelector('#post-job form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (window.showToast) {
+                window.showToast('Demo only — connect POST /jobs to publish listings.', 'success');
+            }
+        });
+    </script>
 </body>
+
 </html>

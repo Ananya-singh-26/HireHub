@@ -1,242 +1,247 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Career Advice - HireHub</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc; /* slate-50 */
-        }
-        .tab-active {
-            border-color: #2563eb; /* blue-600 */
-            color: #2563eb; /* blue-600 */
-            background-color: #ffffff;
-            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-        }
-        .tab-inactive {
-            border-color: transparent;
-            color: #475569; /* slate-600 */
-        }
-        .tab-inactive:hover {
-            color: #1e293b; /* slate-800 */
-            background-color: #f1f5f9; /* slate-100 */
-        }
-        /* Style for horizontal scrollbar on mobile tabs */
-        .mobile-scroll-tabs {
-            -ms-overflow-style: none;  /* IE and Edge */
-            scrollbar-width: none;  /* Firefox */
-        }
-        .mobile-scroll-tabs::-webkit-scrollbar {
-            display: none; /* Chrome, Safari and Opera */
-        }
-    </style>
-    <link rel="stylesheet" href="css/header.css">
+    <meta name="description" content="Tools, guides and expert advice to build the career you want — from self-discovery to salary negotiation." />
+
+    <link rel="icon" href="assets/icons/HireHub-logo.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#222247" />
+    <link rel="manifest" href="manifest.json" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+
+    <script src="js/theme.js"></script>
 </head>
+
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
     <div id="header-placeholder"></div>
 
-    <!-- The overlay for the mobile menu -->
-    <div class="overlay"></div>
-    <!-- Main Content -->
-    <main>
-        <!-- Hero Section -->
-        <div class="bg-gradient-to-b from-blue-50 to-slate-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 text-center">
-                <h2 class="text-3xl md:text-5xl font-bold text-slate-900 tracking-tight">Your Career Development Hub</h2>
-                <p class="mt-4 max-w-2xl mx-auto text-lg text-slate-600">Tools, guides, and expert advice to help you build the future you want. From self-discovery to salary negotiation, we're with you every step of the way.</p>
-            </div>
-        </div>
+    <main id="main">
+        <!-- ============ Page hero ============ -->
+        <section class="page-hero">
+            <span class="eyebrow">Career Advice</span>
+            <h1>Your Career Development Hub</h1>
+            <p>Tools, guides, and expert advice to help you build the future you want. From self-discovery to salary
+                negotiation, we're with you every step of the way.</p>
+        </section>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8">
-            <div class="flex flex-col md:flex-row gap-8 lg:gap-12">
-                <!-- Tab Navigation -->
-                <aside class="md:w-1/4">
-                    <nav id="tab-nav" class="flex flex-row md:flex-col gap-2 overflow-x-auto mobile-scroll-tabs md:overflow-visible" aria-label="Career Advice Sections">
-                        <button data-tab="tab1" class="tab-btn tab-active flex items-center text-left w-full p-3 rounded-lg border-l-4 font-semibold transition-all duration-200 flex-shrink-0">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                            Career Planning
-                        </button>
-                        <button data-tab="tab2" class="tab-btn tab-inactive flex items-center text-left w-full p-3 rounded-lg border-l-4 font-semibold transition-all duration-200 flex-shrink-0">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
-                            Application Toolkit
-                        </button>
-                        <button data-tab="tab3" class="tab-btn tab-inactive flex items-center text-left w-full p-3 rounded-lg border-l-4 font-semibold transition-all duration-200 flex-shrink-0">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"/><path d="M12 8v8"/><path d="m8.5 14 3.5-3.5 3.5 3.5"/></svg>
-                            Interview Mastery
-                        </button>
-                        <button data-tab="tab4" class="tab-btn tab-inactive flex items-center text-left w-full p-3 rounded-lg border-l-4 font-semibold transition-all duration-200 flex-shrink-0">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                            Offer & Growth
-                        </button>
-                        <button data-tab="tab5" class="tab-btn tab-inactive flex items-center text-left w-full p-3 rounded-lg border-l-4 font-semibold transition-all duration-200 flex-shrink-0">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                            Community & Events
-                        </button>
+        <!-- ============ Tabs ============ -->
+        <section class="tab-section">
+            <div class="container">
+                <div class="tabs-layout">
+
+                    <!-- Tab list -->
+                    <nav class="tab-list-wrap" aria-label="Career advice sections">
+                        <div class="tab-list" role="tablist" aria-orientation="vertical">
+                            <button class="tab-btn tab-active" role="tab" id="tab-tab1" data-tab="tab1"
+                                aria-selected="true" aria-controls="tab1" tabindex="0">
+                                <span class="tab-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
+                                Career Planning
+                            </button>
+                            <button class="tab-btn tab-inactive" role="tab" id="tab-tab2" data-tab="tab2"
+                                aria-selected="false" aria-controls="tab2" tabindex="-1">
+                                <span class="tab-icon"><i class="fas fa-file-lines" aria-hidden="true"></i></span>
+                                Application Toolkit
+                            </button>
+                            <button class="tab-btn tab-inactive" role="tab" id="tab-tab3" data-tab="tab3"
+                                aria-selected="false" aria-controls="tab3" tabindex="-1">
+                                <span class="tab-icon"><i class="fas fa-comments" aria-hidden="true"></i></span>
+                                Interview Mastery
+                            </button>
+                            <button class="tab-btn tab-inactive" role="tab" id="tab-tab4" data-tab="tab4"
+                                aria-selected="false" aria-controls="tab4" tabindex="-1">
+                                <span class="tab-icon"><i class="fas fa-sack-dollar" aria-hidden="true"></i></span>
+                                Offer &amp; Growth
+                            </button>
+                            <button class="tab-btn tab-inactive" role="tab" id="tab-tab5" data-tab="tab5"
+                                aria-selected="false" aria-controls="tab5" tabindex="-1">
+                                <span class="tab-icon"><i class="fas fa-users" aria-hidden="true"></i></span>
+                                Community &amp; Events
+                            </button>
+                        </div>
                     </nav>
-                </aside>
 
-                <!-- Tab Content -->
-                <div class="md:w-3/4">
-                    <!-- Section 1: Career Planning -->
-                    <div id="tab1" class="tab-content space-y-6">
-                        <h3 class="text-2xl font-bold text-slate-800">Career Planning & Self-Discovery</h3>
-                        <p class="text-slate-600">Understand your strengths and explore potential career paths that align with your passions and skills.</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <a href="#" class="group block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-200 hover:border-blue-500">
-                                <h4 class="font-semibold text-slate-900 text-lg">Skills & Strengths Quiz</h4>
-                                <p class="text-sm text-slate-500 mt-1">Identify your top professional and personal skills to highlight on your resume.</p>
-                                <span class="text-sm font-semibold text-blue-600 mt-4 inline-block group-hover:underline">Take the Quiz →</span>
-                            </a>
-                            <a href="#" class="group block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-200 hover:border-blue-500">
-                                <h4 class="font-semibold text-slate-900 text-lg">Interest & Personality Profiler</h4>
-                                <p class="text-sm text-slate-500 mt-1">Discover careers that match your personality and what you love to do.</p>
-                                <span class="text-sm font-semibold text-blue-600 mt-4 inline-block group-hover:underline">Find Your Path →</span>
-                            </a>
-                            <a href="#" class="group block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-200 hover:border-blue-500">
-                                <h4 class="font-semibold text-slate-900 text-lg">Career Profiles Library</h4>
-                                <p class="text-sm text-slate-500 mt-1">Explore a day in the life, salary, and outlook for various professions.</p>
-                                <span class="text-sm font-semibold text-blue-600 mt-4 inline-block group-hover:underline">Explore Careers →</span>
-                            </a>
-                            <a href="#" class="group block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-200 hover:border-blue-500">
-                                <h4 class="font-semibold text-slate-900 text-lg">Industry Deep Dives</h4>
-                                <p class="text-sm text-slate-500 mt-1">Learn about key roles and trends in major industries like IT, Healthcare, and more.</p>
-                                <span class="text-sm font-semibold text-blue-600 mt-4 inline-block group-hover:underline">View Industries →</span>
-                            </a>
+                    <!-- Tab panels -->
+                    <div class="tab-panels">
+
+                        <!-- Panel 1: Career Planning -->
+                        <div class="tab-content tab-panel" id="tab1" role="tabpanel"
+                            aria-labelledby="tab-tab1" tabindex="0">
+                            <h2>Career Planning &amp; Self-Discovery</h2>
+                            <p>Understand your strengths and explore potential career paths that align with your
+                                passions and skills.</p>
+
+                            <div class="card-grid">
+                                <a href="#" class="card card-hover resource-card">
+                                    <h3>Skills &amp; Strengths Quiz</h3>
+                                    <p>Identify your top professional and personal skills to highlight on your resume.
+                                    </p>
+                                    <span class="resource-link">Take the Quiz <i class="fas fa-arrow-right"
+                                            aria-hidden="true"></i></span>
+                                </a>
+                                <a href="#" class="card card-hover resource-card">
+                                    <h3>Interest &amp; Personality Profiler</h3>
+                                    <p>Discover careers that match your personality and what you love to do.</p>
+                                    <span class="resource-link">Find Your Path <i class="fas fa-arrow-right"
+                                            aria-hidden="true"></i></span>
+                                </a>
+                                <a href="#" class="card card-hover resource-card">
+                                    <h3>Career Profiles Library</h3>
+                                    <p>Explore a day in the life, salary, and outlook for various professions.</p>
+                                    <span class="resource-link">Explore Careers <i class="fas fa-arrow-right"
+                                            aria-hidden="true"></i></span>
+                                </a>
+                                <a href="#" class="card card-hover resource-card">
+                                    <h3>Industry Deep Dives</h3>
+                                    <p>Learn about key roles and trends in major industries like IT, Healthcare, and
+                                        more.</p>
+                                    <span class="resource-link">View Industries <i class="fas fa-arrow-right"
+                                            aria-hidden="true"></i></span>
+                                </a>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Section 2: Application Toolkit -->
-                    <div id="tab2" class="tab-content space-y-6 hidden">
-                        <h3 class="text-2xl font-bold text-slate-800">The Application Toolkit</h3>
-                        <p class="text-slate-600">Create compelling resumes, cover letters, and portfolios that get noticed by recruiters.</p>
-                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <a href="#" class="group block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-200 hover:border-blue-500">
-                                <h4 class="font-semibold text-slate-900 text-lg">Interactive Resume Builder</h4>
-                                <p class="text-sm text-slate-500 mt-1">Build a professional, ATS-friendly resume step-by-step in minutes.</p>
-                                <span class="text-sm font-semibold text-blue-600 mt-4 inline-block group-hover:underline">Start Building →</span>
-                            </a>
-                            <a href="#" class="group block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-200 hover:border-blue-500">
-                                <h4 class="font-semibold text-slate-900 text-lg">ATS-Optimized Templates</h4>
-                                <p class="text-sm text-slate-500 mt-1">Download templates designed to pass screening software and impress recruiters.</p>
-                                <span class="text-sm font-semibold text-blue-600 mt-4 inline-block group-hover:underline">Get Templates →</span>
-                            </a>
-                            <a href="#" class="group block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-200 hover:border-blue-500">
-                                <h4 class="font-semibold text-slate-900 text-lg">Cover Letter Guides</h4>
-                                <p class="text-sm text-slate-500 mt-1">Learn to write persuasive cover letters that tell your unique story.</p>
-                                <span class="text-sm font-semibold text-blue-600 mt-4 inline-block group-hover:underline">Read Guides →</span>
-                            </a>
-                            <a href="#" class="group block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-200 hover:border-blue-500">
-                                <h4 class="font-semibold text-slate-900 text-lg">LinkedIn Profile Optimization</h4>
-                                <p class="text-sm text-slate-500 mt-1">Use our checklist to create a standout profile that attracts opportunities.</p>
-                                <span class="text-sm font-semibold text-blue-600 mt-4 inline-block group-hover:underline">Optimize Profile →</span>
-                            </a>
+                        <!-- Panel 2: Application Toolkit -->
+                        <div class="tab-content tab-panel hidden" id="tab2" role="tabpanel"
+                            aria-labelledby="tab-tab2" tabindex="0">
+                            <h2>The Application Toolkit</h2>
+                            <p>Create compelling resumes, cover letters, and portfolios that get noticed by recruiters.
+                            </p>
+
+                            <div class="card-grid">
+                                <a href="#" class="card card-hover resource-card">
+                                    <h3>Interactive Resume Builder</h3>
+                                    <p>Build a professional, ATS-friendly resume step-by-step in minutes.</p>
+                                    <span class="resource-link">Start Building <i class="fas fa-arrow-right"
+                                            aria-hidden="true"></i></span>
+                                </a>
+                                <a href="#" class="card card-hover resource-card">
+                                    <h3>ATS-Optimized Templates</h3>
+                                    <p>Download templates designed to pass screening software and impress recruiters.
+                                    </p>
+                                    <span class="resource-link">Get Templates <i class="fas fa-arrow-right"
+                                            aria-hidden="true"></i></span>
+                                </a>
+                                <a href="#" class="card card-hover resource-card">
+                                    <h3>Cover Letter Guides</h3>
+                                    <p>Learn to write persuasive cover letters that tell your unique story.</p>
+                                    <span class="resource-link">Read Guides <i class="fas fa-arrow-right"
+                                            aria-hidden="true"></i></span>
+                                </a>
+                                <a href="#" class="card card-hover resource-card">
+                                    <h3>LinkedIn Profile Optimization</h3>
+                                    <p>Use our checklist to create a standout profile that attracts opportunities.</p>
+                                    <span class="resource-link">Optimize Profile <i class="fas fa-arrow-right"
+                                            aria-hidden="true"></i></span>
+                                </a>
+                            </div>
                         </div>
+
+                        <!-- Panel 3: Interview Mastery (content not written yet) -->
+                        <div class="tab-content tab-panel hidden" id="tab3" role="tabpanel"
+                            aria-labelledby="tab-tab3" tabindex="0">
+                            <h2>Interview Mastery</h2>
+                            <p>Prepare, practise and perform your best in every interview.</p>
+                            <div class="placeholder-note">
+                                <i class="fas fa-circle-info" aria-hidden="true"></i>
+                                Interview guides are coming soon — check back shortly.
+                            </div>
+                        </div>
+
+                        <!-- Panel 4: Offer & Growth -->
+                        <div class="tab-content tab-panel hidden" id="tab4" role="tabpanel"
+                            aria-labelledby="tab-tab4" tabindex="0">
+                            <h2>Offer &amp; Growth</h2>
+                            <p>Negotiate offers and keep growing after you're hired.</p>
+                            <div class="placeholder-note">
+                                <i class="fas fa-circle-info" aria-hidden="true"></i>
+                                Salary negotiation resources are coming soon — check back shortly.
+                            </div>
+                        </div>
+
+                        <!-- Panel 5: Community & Events -->
+                        <div class="tab-content tab-panel hidden" id="tab5" role="tabpanel"
+                            aria-labelledby="tab-tab5" tabindex="0">
+                            <h2>Community &amp; Events</h2>
+                            <p>Meet peers, mentors and hiring managers at HireHub events.</p>
+                            <div class="placeholder-note">
+                                <i class="fas fa-circle-info" aria-hidden="true"></i>
+                                Our event calendar is coming soon — check back shortly.
+                            </div>
+                        </div>
+
                     </div>
-
-                    <!-- Other tabs would follow the same improved structure -->
-                    <div id="tab3" class="tab-content space-y-6 hidden">...</div>
-                    <div id="tab4" class="tab-content space-y-6 hidden">...</div>
-                    <div id="tab5" class="tab-content space-y-6 hidden">...</div>
-
                 </div>
             </div>
-        </div>
+        </section>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-container">
-            <div class="footer-top">
-                <div class="footer-column brand">
-                    <h3 class="footer-logo">HireHub</h3>
-                    <p>Bridging Talent and Opportunity. Find your next career move or hire the best talent with us.</p>
-                </div>
-                <div class="footer-column">
-                    <h4>For Job Seekers</h4>
-                    <ul>
-                        <li><a href="#">Find Jobs</a></li>
-                        <li><a href="#">Create Resume</a></li>
-                        <li><a href="#">My Applications</a></li>
-                        <li><a href="#">Saved Jobs</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h4>For Employers</h4>
-                    <ul>
-                        <li><a href="#">Post a Job</a></li>
-                        <li><a href="#">Search Resumes</a></li>
-                        <li><a href="#">Company Profile</a></li>
-                        <li><a href="#">Hiring Solutions</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h4>Company</h4>
-                    <ul>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="#">Contact Us</a></li>
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Help/FAQ</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p class="copyright">&copy; 2025 HireHub. All rights reserved.</p>
-                <div class="social-icons">
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                </div>
-            </div>
-        </div>
-    </footer>
+    <div id="footer-placeholder"></div>
 
+    <script src="js/header.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const tabButtons = document.querySelectorAll('.tab-btn');
-            const tabContents = document.querySelectorAll('.tab-content');
+        /* Tab switching — keeps legacy classes (.tab-btn .tab-active
+           .tab-inactive) and adds full ARIA + arrow-key support. */
+        document.addEventListener('DOMContentLoaded', function () {
+            var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+            var panels = document.querySelectorAll('[role="tabpanel"]');
 
-            // Function to handle tab switching
-            function switchTab(tabId) {
-                // Update button styles
-                tabButtons.forEach(btn => {
-                    if (btn.dataset.tab === tabId) {
-                        btn.classList.add('tab-active');
-                        btn.classList.remove('tab-inactive');
-                    } else {
-                        btn.classList.remove('tab-active');
-                        btn.classList.add('tab-inactive');
-                    }
+            function activate(tab) {
+                var tabId = tab.dataset.tab;
+
+                tabs.forEach(function (t) {
+                    var selected = t === tab;
+                    t.classList.toggle('tab-active', selected);
+                    t.classList.toggle('tab-inactive', !selected);
+                    t.setAttribute('aria-selected', String(selected));
+                    t.tabIndex = selected ? 0 : -1;
                 });
 
-                // Show/hide content
-                tabContents.forEach(content => {
-                    if (content.id === tabId) {
-                        content.classList.remove('hidden');
-                    } else {
-                        content.classList.add('hidden');
-                    }
+                panels.forEach(function (panel) {
+                    panel.classList.toggle('hidden', panel.id !== tabId);
                 });
             }
 
-            // Add click event listeners to buttons
-            tabButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    const tabId = button.dataset.tab;
-                    switchTab(tabId);
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function () { activate(tab); });
+
+                tab.addEventListener('keydown', function (e) {
+                    var i = tabs.indexOf(tab);
+                    var next = null;
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                        next = tabs[(i + 1) % tabs.length];
+                    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                        next = tabs[(i - 1 + tabs.length) % tabs.length];
+                    } else if (e.key === 'Home') {
+                        next = tabs[0];
+                    } else if (e.key === 'End') {
+                        next = tabs[tabs.length - 1];
+                    }
+                    if (next) {
+                        e.preventDefault();
+                        activate(next);
+                        next.focus();
+                    }
                 });
             });
 
-            // Initialize with the first tab active
-            switchTab('tab1');
+            activate(tabs[0]);
         });
     </script>
-    <script src="js/header.js"></script>
-
 </body>
+
 </html>

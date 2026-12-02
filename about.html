@@ -1,115 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About Us - HireHub</title>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="HireHub's story, mission and the team bridging talent and opportunity." />
+
+    <link rel="icon" href="assets/icons/HireHub-logo.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#222247" />
+    <link rel="manifest" href="manifest.json" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="css/header.css"> <!-- Link to your existing header CSS -->
-    <style>
-        body { font-family: 'Open Sans', sans-serif; background-color: #f8fafc; margin: 0; color: #334155; line-height: 1.7; }
-        .container { max-width: 960px; margin: 0 auto; padding: 2rem 1rem; }
-        .content-card { background-color: #fff; border-radius: 1rem; padding: 2.5rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
-        h1 { font-size: 2.5rem; color: #1e293b; margin-top: 0; text-align: center; margin-bottom: 2rem;}
-        p { margin-bottom: 1rem; }
-        
-        /* --- Mission Statement --- */
-        .mission-statement { background-color: #eef2ff; color: #4338ca; padding: 1.5rem; border-radius: 0.5rem; border-left: 5px solid #4f46e5; margin: 2rem 0; }
-        .mission-statement h2 { margin-top: 0; }
 
-        /* --- NEW: Stats Section --- */
-        .stats-section {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            text-align: center;
-            margin: 3rem 0;
-            padding: 2rem 0;
-            border-top: 1px solid #e2e8f0;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        .stat-item .icon {
-            font-size: 2.5rem;
-            color: #4f46e5;
-            margin-bottom: 0.5rem;
-        }
-        .stat-item .number {
-            font-size: 2.25rem;
-            font-weight: 700;
-            color: #1e293b;
-        }
-        .stat-item .label {
-            font-size: 1rem;
-            color: #64748b;
-        }
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
 
-        /* --- NEW: Our Story Section --- */
-        .story-section {
-            margin-top: 3rem;
-        }
-        .story-section h2 {
-            text-align: center;
-            font-size: 2rem;
-            color: #1e293b;
-            margin-bottom: 2rem;
-        }
-        .story-content {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-    </style>
+    <script src="js/theme.js"></script>
 </head>
+
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
     <div id="header-placeholder"></div>
 
-    <main>
-        <div class="container">
-            <div class="content-card">
-                <h1>About HireHub</h1>
-                <p>Welcome to HireHub, your premier destination for bridging the gap between exceptional talent and outstanding career opportunities. Our journey began with a simple yet powerful vision: to create a platform that simplifies the hiring process for both employers and job seekers, making it more efficient, transparent, and effective.</p>
-                
-                <!-- Stats Section -->
-                <section class="stats-section">
-                    <div class="stat-item">
-                        <div class="icon"><i class="fas fa-briefcase"></i></div>
-                        <div class="number">15,000+</div>
-                        <div class="label">Jobs Posted</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="icon"><i class="fas fa-users"></i></div>
-                        <div class="number">2.5M+</div>
-                        <div class="label">Happy Candidates</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="icon"><i class="fas fa-building"></i></div>
-                        <div class="number">5,000+</div>
-                        <div class="label">Companies Hiring</div>
-                    </div>
-                </section>
+    <main id="main">
+        <!-- ============ Hero ============ -->
+        <section class="about-hero">
+            <span class="eyebrow" style="color: var(--color-accent);">About</span>
+            <h1>About HireHub</h1>
+            <p>We're on a mission to bridge the gap between exceptional talent and outstanding career
+                opportunities — making hiring simpler, more transparent and more human.</p>
+        </section>
 
-                <!-- Our Story Section -->
-                <section class="story-section">
-                    <h2>Our Story</h2>
-                    <div class="story-content">
-                        <p>Founded in 2024 by a team of passionate recruiters and tech enthusiasts, HireHub was born out of a shared frustration with the traditional job market. We saw a landscape filled with clunky interfaces, endless application forms, and a disconnect between what companies were looking for and what candidates had to offer. We knew there had to be a better way.</p>
-                        <p>We started with a blank canvas and a commitment to user experience. Our goal was to build a platform that was intuitive for job seekers and powerful for recruiters. By focusing on direct communication, transparent reviews, and intelligent matching, we've created a dynamic ecosystem where meaningful professional connections are made every day.</p>
+        <!-- ============ Stats ============ -->
+        <section class="section" aria-label="HireHub in numbers">
+            <div class="container">
+                <div class="stats-section">
+                    <div class="stat-card">
+                        <div class="icon"><i class="fas fa-briefcase" aria-hidden="true"></i></div>
+                        <span class="number">15,000+</span>
+                        <span class="label">Jobs Posted</span>
                     </div>
-                </section>
+                    <div class="stat-card">
+                        <div class="icon"><i class="fas fa-users" aria-hidden="true"></i></div>
+                        <span class="number">2.5M+</span>
+                        <span class="label">Happy Candidates</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon"><i class="fas fa-building" aria-hidden="true"></i></div>
+                        <span class="number">5,000+</span>
+                        <span class="label">Companies Hiring</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon"><i class="fas fa-globe" aria-hidden="true"></i></div>
+                        <span class="number">120+</span>
+                        <span class="label">Countries Reached</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                <div class="mission-statement">
-                    <h2>Our Mission</h2>
-                    <p>Our mission is to empower professionals to build fulfilling careers and to help organizations discover the perfect candidates who will drive their success. We believe that the right job can transform a person's life, and the right person can transform a business.</p>
+        <!-- ============ Story + Mission ============ -->
+        <section class="section" style="background: var(--color-surface); border-block: 1px solid var(--color-border);"
+            aria-labelledby="story-heading">
+            <div class="container">
+                <div class="about-grid">
+                    <div>
+                        <span class="eyebrow">Our Story</span>
+                        <h2 id="story-heading">Built out of frustration with the old job market</h2>
+                        <p>Founded in 2024 by a team of passionate recruiters and tech enthusiasts, HireHub was born
+                            out of a shared frustration with the traditional job market. We saw a landscape filled with
+                            clunky interfaces, endless application forms, and a disconnect between what companies were
+                            looking for and what candidates had to offer. We knew there had to be a better way.</p>
+                        <p>We started with a blank canvas and a commitment to user experience. Our goal was to build a
+                            platform that was intuitive for job seekers and powerful for recruiters. By focusing on
+                            direct communication, transparent reviews, and intelligent matching, we've created a
+                            dynamic ecosystem where meaningful professional connections are made every day.</p>
+                    </div>
+
+                    <div>
+                        <div class="mission-statement">
+                            <h2>Our Mission</h2>
+                            <p>Empower professionals to build fulfilling careers and help organizations discover the
+                                perfect candidates who will drive their success. The right job can transform a
+                                person's life — and the right person can transform a business.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Values ============ -->
+        <section class="section" aria-labelledby="values-heading">
+            <div class="container">
+                <div class="section-header centered">
+                    <span class="eyebrow">What we believe</span>
+                    <h2 id="values-heading">Our Values</h2>
+                    <p>The principles behind every feature we ship.</p>
                 </div>
 
+                <div class="values-grid">
+                    <div class="card value-card">
+                        <div class="icon"><i class="fas fa-eye" aria-hidden="true"></i></div>
+                        <h3>Transparency</h3>
+                        <p>Honest reviews, clear salary signals and no hidden steps in the hiring process.</p>
+                    </div>
+                    <div class="card value-card">
+                        <div class="icon"><i class="fas fa-bolt" aria-hidden="true"></i></div>
+                        <h3>Speed</h3>
+                        <p>Respect for everyone's time — quick applications for seekers, quick hires for teams.</p>
+                    </div>
+                    <div class="card value-card">
+                        <div class="icon"><i class="fas fa-handshake" aria-hidden="true"></i></div>
+                        <h3>Direct Contact</h3>
+                        <p>Talk to real hiring managers, not black-hole application portals.</p>
+                    </div>
+                    <div class="card value-card">
+                        <div class="icon"><i class="fas fa-universal-access" aria-hidden="true"></i></div>
+                        <h3>Accessibility</h3>
+                        <p>A platform everyone can use — on any device, at any ability level.</p>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
+
+        <!-- ============ Team (placeholders) ============ -->
+        <section class="section" style="background: var(--color-surface); border-block: 1px solid var(--color-border);"
+            aria-labelledby="team-heading">
+            <div class="container">
+                <div class="section-header centered">
+                    <span class="eyebrow">The people</span>
+                    <h2 id="team-heading">Meet the Team</h2>
+                    <p>The crew building HireHub. Photos and bios coming soon.</p>
+                </div>
+
+                <div class="team-grid">
+                    <div class="card team-card">
+                        <span class="avatar round accent" aria-hidden="true">A</span>
+                        <h3>A. Sharma</h3>
+                        <p>Co-founder &amp; CEO</p>
+                    </div>
+                    <div class="card team-card">
+                        <span class="avatar round" aria-hidden="true">R</span>
+                        <h3>R. Mehta</h3>
+                        <p>Co-founder &amp; CTO</p>
+                    </div>
+                    <div class="card team-card">
+                        <span class="avatar round accent" aria-hidden="true">P</span>
+                        <h3>P. Iyer</h3>
+                        <p>Head of Product</p>
+                    </div>
+                    <div class="card team-card">
+                        <span class="avatar round" aria-hidden="true">S</span>
+                        <h3>S. Khan</h3>
+                        <p>Lead Designer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <div id="footer-placeholder"></div>
 
     <script src="js/header.js"></script>
 </body>
-</html>
 
+</html>
