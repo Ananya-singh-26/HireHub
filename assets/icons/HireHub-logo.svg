@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" role="img" aria-label="HireHub logo">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a3a72"/>
+      <stop offset="100%" stop-color="#222247"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Icon: briefcase body -->
+  <g>
+    <rect x="18" y="48" width="96" height="72" rx="14" fill="url(#brand)"/>
+    <!-- handle -->
+    <path d="M48 48 V38 a10 10 0 0 1 10 -10 h16 a10 10 0 0 1 10 10 v10"
+          fill="none" stroke="#222247" stroke-width="9" stroke-linecap="round"/>
+    <!-- hub cut-out: center node + links -->
+    <g stroke="#ff8a3d" stroke-width="6" stroke-linecap="round">
+      <line x1="66" y1="84" x2="44" y2="68"/>
+      <line x1="66" y1="84" x2="88" y2="68"/>
+      <line x1="66" y1="84" x2="66" y2="106"/>
+    </g>
+    <g fill="#ffffff">
+      <circle cx="66" cy="84" r="11"/>
+      <circle cx="42" cy="66" r="7"/>
+      <circle cx="90" cy="66" r="7"/>
+      <circle cx="66" cy="108" r="7"/>
+    </g>
+    <circle cx="66" cy="84" r="4.5" fill="#222247"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="132" y="97"
+        font-family="'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="52" font-weight="700" letter-spacing="-1">
+    <tspan fill="#222247">Hire</tspan><tspan fill="#ff8a3d">Hub</tspan>
+  </text>
+</svg>

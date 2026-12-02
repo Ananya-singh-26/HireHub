@@ -36,7 +36,8 @@
             flex-shrink: 0;
         }
         .logo .logo-image {
-            height: 150px;
+            height: 60px;
+            width: auto;
             display: block;
         }
 
