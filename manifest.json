@@ -1,6 +1,6 @@
 {
-  "name": "JobConnect",
-  "short_name": "JobConnect",
+  "name": "HireHub",
+  "short_name": "HireHub",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#ffffff",
