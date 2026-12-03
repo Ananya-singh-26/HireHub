@@ -615,7 +615,11 @@
 .navbar {
   position: sticky;
   top: 0;
-  z-index: var(--z-sticky);
+  /* Must sit ABOVE the root-level .overlay (z-overlay = 300):
+     .nav-menu is a child of .navbar, so its own z-index is
+     confined to this stacking context. Without this the overlay
+     veil covered the open mobile drawer and swallowed its taps. */
+  z-index: calc(var(--z-overlay) + 1);
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
   box-shadow: var(--shadow-xs);

@@ -766,6 +766,14 @@
 }
 .auth-card .field.has-error label { color: var(--color-error-ink); }
 
+/* The resting label acts as the field's placeholder — hide the real
+   placeholder while the label is down so the two never overlap.
+   On focus the label floats up and the placeholder reappears as a
+   hint beneath it (label bottom ~20px, placeholder top ~24px). */
+.auth-card .field input:placeholder-shown:not(:focus)::placeholder {
+  color: transparent;
+}
+
 /* Error shake */
 .auth-card.shake { animation: error-shake 0.45s var(--ease); }
 @keyframes error-shake {
