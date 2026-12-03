@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Career tools: an in-page quiz modal with progress bar and scored results">
+  <defs>
+    <linearGradient id="tm-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c1c3a"/>
+      <stop offset="100%" stop-color="#3730a3"/>
+    </linearGradient>
+    <style>
+      /* Base styles = the complete static picture (non-animating renderers
+         show this frame); keyframes then animate through it in browsers. */
+      .tm-font { font-family: 'Plus Jakarta Sans', 'Segoe UI', Helvetica, Arial, sans-serif; }
+      /* backdrop dims the page */
+      .backdrop { opacity: .55; animation: tm-fade 7s infinite; }
+      @keyframes tm-fade { 0% { opacity: 0; } 8%, 100% { opacity: .55; } }
+      /* modal springs up once and stays open while the slides cycle */
+      .modal { opacity: 1; transform-box: fill-box; transform-origin: center;
+               animation: tm-in 7s infinite; }
+      @keyframes tm-in {
+        0%   { transform: translateY(20px) scale(.96); }
+        8%, 100% { transform: translateY(0) scale(1); }
+      }
+      /* progress bar fills as the quiz runs (half-full as the static frame) */
+      .fill { transform: scaleX(.5); transform-box: fill-box; transform-origin: left center;
+              animation: tm-fill 7s infinite; }
+      @keyframes tm-fill { 0%, 18% { transform: scaleX(.02); } 44% { transform: scaleX(.5); } 72%, 100% { transform: scaleX(1); } }
+      /* question slides: q1 → q2 → results, never at the same time */
+      .q { opacity: 0; }
+      .q1 { opacity: 1; animation: tm-q1 7s infinite; }
+      .q2 { animation: tm-q2 7s infinite; }
+      @keyframes tm-q1 { 0%, 40% { opacity: 1; } 46%, 100% { opacity: 0; } }
+      @keyframes tm-q2 { 0%, 44% { opacity: 0; } 50%, 68% { opacity: 1; } 74%, 100% { opacity: 0; } }
+      /* option highlight sweeps the chosen answer (inside q2) */
+      .chosen { opacity: 0; animation: tm-chosen 7s infinite; }
+      @keyframes tm-chosen { 0%, 52% { opacity: 0; } 56%, 66% { opacity: 1; } 70%, 100% { opacity: 0; } }
+      /* result bars grow from the left while the panel is visible */
+      .rbar { transform: scaleX(0); transform-box: fill-box; transform-origin: left center; animation: tm-grow 7s infinite; }
+      .r1 { animation-delay: 0s; }
+      .r2 { animation-delay: .15s; }
+      .r3 { animation-delay: .3s; }
+      @keyframes tm-grow { 0%, 80% { transform: scaleX(0); } 90%, 100% { transform: scaleX(1); } }
+      .result { opacity: 0; animation: tm-result 7s infinite; }
+      @keyframes tm-result { 0%, 74% { opacity: 0; } 80%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        .backdrop, .modal, .result { opacity: 1; animation: none; }
+        .modal, .fill, .rbar { transform: none; animation: none; }
+        .q1, .q2, .chosen { opacity: 0; animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#tm-bg)"/>
+
+  <!-- page behind the modal -->
+  <g opacity=".55">
+    <rect x="90" y="50" width="780" height="440" rx="14" fill="#f7f8fd"/>
+    <rect x="90" y="50" width="780" height="44" fill="#ffffff"/>
+    <rect x="114" y="64" width="70" height="18" rx="6" fill="#222247"/>
+    <rect x="700" y="63" width="70" height="20" rx="10" fill="#eceafd"/>
+    <rect x="114" y="120" width="220" height="120" rx="12" fill="#ffffff" stroke="#e7e8f4"/>
+    <rect x="360" y="120" width="220" height="120" rx="12" fill="#ffffff" stroke="#e7e8f4"/>
+    <rect x="606" y="120" width="220" height="120" rx="12" fill="#ffffff" stroke="#e7e8f4"/>
+    <rect x="114" y="270" width="220" height="120" rx="12" fill="#ffffff" stroke="#e7e8f4"/>
+    <rect x="360" y="270" width="220" height="120" rx="12" fill="#ffffff" stroke="#e7e8f4"/>
+    <rect x="606" y="270" width="220" height="120" rx="12" fill="#ffffff" stroke="#e7e8f4"/>
+  </g>
+
+  <rect class="backdrop" x="0" y="0" width="960" height="540" fill="#14142b" opacity=".55"/>
+
+  <!-- modal -->
+  <g class="modal">
+    <rect x="250" y="70" width="460" height="400" rx="18" fill="#ffffff"/>
+    <rect x="250" y="70" width="460" height="56" rx="18" fill="#ffffff"/>
+    <rect x="250" y="108" width="460" height="18" fill="#ffffff"/>
+    <text class="tm-font" x="278" y="104" font-size="17" font-weight="800" fill="#222247">Skills &amp; Strengths Quiz</text>
+    <circle cx="678" cy="98" r="14" fill="#f1f2f8"/>
+    <line x1="673" y1="93" x2="683" y2="103" stroke="#8a8fa8" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="683" y1="93" x2="673" y2="103" stroke="#8a8fa8" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="278" y1="134" x2="682" y2="134" stroke="#eceef7"/>
+
+    <!-- progress -->
+    <rect x="278" y="152" width="340" height="8" rx="4" fill="#eceafd"/>
+    <rect class="fill" x="278" y="152" width="340" height="8" rx="4" fill="#4f46e5"/>
+    <text class="tm-font" x="278" y="180" font-size="12" font-weight="600" fill="#8a8fa8">Question 4 of 6</text>
+
+    <!-- question slide 1 -->
+    <g class="q q1">
+      <text class="tm-font" x="278" y="214" font-size="15.5" font-weight="700" fill="#222247">How do you prefer to start a project?</text>
+      <rect x="278" y="232" width="404" height="38" rx="10" fill="#f7f8fd" stroke="#e7e8f4"/>
+      <text class="tm-font" x="296" y="256" font-size="13" fill="#3d4160">Map the whole system first</text>
+      <rect x="278" y="280" width="404" height="38" rx="10" fill="#f7f8fd" stroke="#e7e8f4"/>
+      <text class="tm-font" x="296" y="304" font-size="13" fill="#3d4160">Prototype something fast</text>
+    </g>
+
+    <!-- question slide 2 with the chosen option highlighted -->
+    <g class="q q2">
+      <text class="tm-font" x="278" y="214" font-size="15.5" font-weight="700" fill="#222247">Which work rhythm suits you best?</text>
+      <rect x="278" y="232" width="404" height="38" rx="10" fill="#f7f8fd" stroke="#e7e8f4"/>
+      <text class="tm-font" x="296" y="256" font-size="13" fill="#3d4160">Deep-focus blocks, minimal meetings</text>
+      <g class="chosen">
+        <rect x="278" y="280" width="404" height="38" rx="10" fill="#eceafd" stroke="#4f46e5" stroke-width="2"/>
+        <circle cx="664" cy="299" r="10" fill="#4f46e5"/>
+        <path d="M659 299 l4 4 l7 -8" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text class="tm-font" x="296" y="304" font-size="13" font-weight="600" fill="#222247">Pairing and collaborative sprints</text>
+      </g>
+    </g>
+
+    <!-- results -->
+    <g class="result">
+      <text class="tm-font" x="278" y="214" font-size="15.5" font-weight="800" fill="#222247">Your top strengths</text>
+      <g class="tm-font" font-size="12.5" font-weight="600" fill="#3d4160">
+        <text x="278" y="252">Product thinking</text>
+        <text x="278" y="300">Systems &amp; logic</text>
+        <text x="278" y="348">Communication</text>
+      </g>
+      <g>
+        <rect x="440" y="240" width="242" height="14" rx="7" fill="#eceef7"/>
+        <rect class="rbar r1" x="440" y="240" width="222" height="14" rx="7" fill="#4f46e5"/>
+        <rect x="440" y="288" width="242" height="14" rx="7" fill="#eceef7"/>
+        <rect class="rbar r2" x="440" y="288" width="184" height="14" rx="7" fill="#7c74f0"/>
+        <rect x="440" y="336" width="242" height="14" rx="7" fill="#eceef7"/>
+        <rect class="rbar r3" x="440" y="336" width="150" height="14" rx="7" fill="#ff8a3d"/>
+      </g>
+      <rect x="278" y="378" width="150" height="24" rx="12" fill="#e8f8ef"/>
+      <text class="tm-font" x="353" y="394" font-size="11.5" font-weight="700" fill="#16a34a" text-anchor="middle">Matched: 5 roles</text>
+    </g>
+
+    <!-- actions -->
+    <rect x="278" y="424" width="94" height="34" rx="17" fill="#f1f2f8"/>
+    <text class="tm-font" x="325" y="446" font-size="13" font-weight="700" fill="#3d4160" text-anchor="middle">Back</text>
+    <rect x="588" y="424" width="94" height="34" rx="17" fill="#4f46e5"/>
+    <text class="tm-font" x="635" y="446" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Next</text>
+  </g>
+</svg>

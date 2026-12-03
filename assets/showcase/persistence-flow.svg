@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="Architecture: pages share one modal engine and persist state in localStorage until the backend endpoints connect">
+  <defs>
+    <style>
+      .pf-font { font-family: 'Plus Jakarta Sans', 'Segoe UI', Helvetica, Arial, sans-serif; }
+      /* dashed flow lines march from pages to storage */
+      .flow { stroke-dasharray: 10 8; animation: pf-flow 1.4s linear infinite; }
+      @keyframes pf-flow { to { stroke-dashoffset: -36; } }
+      /* the pending backend link blinks gently */
+      .pending { animation: pf-blink 2.4s ease-in-out infinite; }
+      @keyframes pf-blink { 50% { opacity: .35; } }
+      /* storage pulse */
+      .pulse { transform-box: fill-box; transform-origin: center; animation: pf-pulse 2.8s ease-in-out infinite; }
+      @keyframes pf-pulse { 50% { transform: scale(1.045); } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow, .pending, .pulse { animation: none; }
+      }
+    </style>
+    <marker id="pf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="pf-arrow-soft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a5b4fc"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" fill="#fbfbfe"/>
+  <text class="pf-font" x="60" y="52" font-size="20" font-weight="800" fill="#222247">How HireHub works — no build step, no framework</text>
+  <text class="pf-font" x="60" y="78" font-size="13.5" fill="#8a8fa8">Every page shares one tool layer; state lives in localStorage until the backend connects.</text>
+
+  <!-- page cards -->
+  <g class="pf-font">
+    <g>
+      <rect x="60" y="118" width="170" height="76" rx="12" fill="#ffffff" stroke="#e7e8f4"/>
+      <text x="82" y="150" font-size="14" font-weight="700" fill="#222247">index.html</text>
+      <text x="82" y="172" font-size="11.5" fill="#8a8fa8">search · apply · save</text>
+    </g>
+    <g>
+      <rect x="60" y="212" width="170" height="76" rx="12" fill="#ffffff" stroke="#e7e8f4"/>
+      <text x="82" y="244" font-size="14" font-weight="700" fill="#222247">career_advice</text>
+      <text x="82" y="266" font-size="11.5" fill="#8a8fa8">quizzes · builders</text>
+    </g>
+    <g>
+      <rect x="60" y="306" width="170" height="76" rx="12" fill="#ffffff" stroke="#e7e8f4"/>
+      <text x="82" y="338" font-size="14" font-weight="700" fill="#222247">services · dash</text>
+      <text x="82" y="360" font-size="11.5" fill="#8a8fa8">bookings · postings</text>
+    </g>
+  </g>
+
+  <!-- flows into the shared layer -->
+  <g fill="none" stroke="#4f46e5" stroke-width="2.4" marker-end="url(#pf-arrow)">
+    <path class="flow" d="M232 156 C 300 156, 320 200, 372 214"/>
+    <path class="flow" d="M232 250 L 372 250"/>
+    <path class="flow" d="M232 344 C 300 344, 320 300, 372 286"/>
+  </g>
+
+  <!-- shared tool layer -->
+  <g class="pf-font">
+    <rect x="376" y="176" width="208" height="148" rx="14" fill="#222247"/>
+    <text x="480" y="216" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">Shared tool layer</text>
+    <text x="480" y="244" font-size="12" fill="#a5b4fc" text-anchor="middle">modal.js · focus trap</text>
+    <text x="480" y="266" font-size="12" fill="#a5b4fc" text-anchor="middle">career-tools · jobs</text>
+    <text x="480" y="288" font-size="12" fill="#a5b4fc" text-anchor="middle">services-tools · theme</text>
+    <rect x="418" y="302" width="124" height="4" rx="2" fill="#ff8a3d"/>
+  </g>
+
+  <!-- flow into storage -->
+  <path class="flow" d="M588 250 L 664 250 C 700 250, 700 300, 700 300" fill="none" stroke="#4f46e5" stroke-width="2.4" marker-end="url(#pf-arrow)"/>
+  <text class="pf-font" x="614" y="238" font-size="11.5" font-weight="700" fill="#4f46e5">save / restore</text>
+
+  <!-- localStorage -->
+  <g class="pulse">
+    <rect x="706" y="256" width="194" height="88" rx="14" fill="#ffffff" stroke="#4f46e5" stroke-width="2.4"/>
+    <g class="pf-font">
+      <text x="803" y="292" font-size="14.5" font-weight="800" fill="#222247" text-anchor="middle">localStorage</text>
+      <text x="803" y="314" font-size="11.5" fill="#8a8fa8" text-anchor="middle">bookmarks · applications</text>
+      <text x="803" y="332" font-size="11.5" fill="#8a8fa8" text-anchor="middle">bookings · postings · theme</text>
+    </g>
+  </g>
+
+  <!-- pending backend -->
+  <g class="pending">
+    <rect x="706" y="130" width="194" height="72" rx="14" fill="#f4f5fb" stroke="#a5b4fc" stroke-width="2.2" stroke-dasharray="7 6"/>
+    <g class="pf-font">
+      <text x="803" y="160" font-size="13.5" font-weight="800" fill="#6366f1" text-anchor="middle">Backend API</text>
+      <text x="803" y="182" font-size="11.5" fill="#8a8fa8" text-anchor="middle">POST /jobs · /applications</text>
+    </g>
+  </g>
+  <path d="M803 202 L 803 254" fill="none" stroke="#a5b4fc" stroke-width="2.2" stroke-dasharray="6 6" marker-end="url(#pf-arrow-soft)"/>
+  <text class="pf-font" x="816" y="232" font-size="11" font-weight="700" fill="#6366f1">swap in later</text>
+</svg>
