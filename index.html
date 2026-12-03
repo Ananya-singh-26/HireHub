@@ -25,12 +25,15 @@
     <link rel="stylesheet" href="css/pages.css" />
     <!-- Motion layer (loaded last so it can restyle page components) -->
     <link rel="stylesheet" href="css/motion.css" />
+    <link rel="stylesheet" href="css/tools.css" />
 
     <script src="js/theme.js"></script>
     <!-- Motion libs — homepage only, deferred, no build step -->
     <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js" defer></script>
     <script src="js/motion.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/jobs.js" defer></script>
 </head>
 
 <body>
@@ -216,7 +219,7 @@
                 <div class="job-grid" data-reveal-stagger>
                     <!-- 1 -->
                     <article class="card card-hover job-card" data-tilt data-tilt-max="6" data-tilt-glare
-                        data-tilt-scale="1.01" data-tilt-speed="500">
+                        data-tilt-scale="1.01" data-tilt-speed="500" data-keywords="frontend react developer senior full-time development">
                         <div class="job-card-top">
                             <div class="company-row">
                                 <span class="avatar" aria-hidden="true">I</span>
@@ -246,7 +249,7 @@
 
                     <!-- 2 -->
                     <article class="card card-hover job-card" data-tilt data-tilt-max="6" data-tilt-glare
-                        data-tilt-scale="1.01" data-tilt-speed="500">
+                        data-tilt-scale="1.01" data-tilt-speed="500" data-keywords="backend python django developer entry level remote development">
                         <div class="job-card-top">
                             <div class="company-row">
                                 <span class="avatar accent" aria-hidden="true">C</span>
@@ -276,7 +279,7 @@
 
                     <!-- 3 -->
                     <article class="card card-hover job-card" data-tilt data-tilt-max="6" data-tilt-glare
-                        data-tilt-scale="1.01" data-tilt-speed="500">
+                        data-tilt-scale="1.01" data-tilt-speed="500" data-keywords="ui ux designer design entry level">
                         <div class="job-card-top">
                             <div class="company-row">
                                 <span class="avatar" aria-hidden="true">C</span>
@@ -307,7 +310,7 @@
 
                     <!-- 4 -->
                     <article class="card card-hover job-card" data-tilt data-tilt-max="6" data-tilt-glare
-                        data-tilt-scale="1.01" data-tilt-speed="500">
+                        data-tilt-scale="1.01" data-tilt-speed="500" data-keywords="data scientist machine learning analytics data science">
                         <div class="job-card-top">
                             <div class="company-row">
                                 <span class="avatar accent" aria-hidden="true">D</span>
@@ -337,7 +340,7 @@
 
                     <!-- 5 -->
                     <article class="card card-hover job-card" data-tilt data-tilt-max="6" data-tilt-glare
-                        data-tilt-scale="1.01" data-tilt-speed="500">
+                        data-tilt-scale="1.01" data-tilt-speed="500" data-keywords="marketing seo content specialist part-time">
                         <div class="job-card-top">
                             <div class="company-row">
                                 <span class="avatar" aria-hidden="true">G</span>
@@ -368,7 +371,7 @@
 
                     <!-- 6 -->
                     <article class="card card-hover job-card" data-tilt data-tilt-max="6" data-tilt-glare
-                        data-tilt-scale="1.01" data-tilt-speed="500">
+                        data-tilt-scale="1.01" data-tilt-speed="500" data-keywords="devops engineer contract aws cloud development testing">
                         <div class="job-card-top">
                             <div class="company-row">
                                 <span class="avatar accent" aria-hidden="true">C</span>
@@ -395,10 +398,71 @@
                             <button class="btn btn-sm btn-primary apply-button" type="button">Apply now</button>
                         </div>
                     </article>
+
+                    <!-- 7 -->
+                    <article class="card card-hover job-card" data-tilt data-tilt-max="6" data-tilt-glare
+                        data-tilt-scale="1.01" data-tilt-speed="500" data-keywords="financial analyst finance banking entry level">
+                        <div class="job-card-top">
+                            <div class="company-row">
+                                <span class="avatar" aria-hidden="true">G</span>
+                                <div>
+                                    <h3>Financial Analyst</h3>
+                                    <div class="job-meta">Global Reach Marketing</div>
+                                </div>
+                            </div>
+                            <button class="save-btn" type="button" aria-pressed="false"
+                                aria-label="Save Financial Analyst">
+                                <i class="far fa-bookmark" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="job-meta"><i class="fas fa-location-dot" aria-hidden="true"></i> London, UK
+                            &nbsp;•&nbsp; Full-time</div>
+                        <p class="job-desc">Build forecasts and variance analyses that turn numbers into decisions.</p>
+                        <div class="job-tags">
+                            <span class="tag">Excel</span>
+                            <span class="tag">Forecasting</span>
+                            <span class="tag">Finance</span>
+                        </div>
+                        <div class="job-footer">
+                            <span class="badge badge-primary">Hybrid</span>
+                            <button class="btn btn-sm btn-primary apply-button" type="button">Apply now</button>
+                        </div>
+                    </article>
+
+                    <!-- 8 -->
+                    <article class="card card-hover job-card" data-tilt data-tilt-max="6" data-tilt-glare
+                        data-tilt-scale="1.01" data-tilt-speed="500" data-keywords="customer support specialist help desk entry level remote">
+                        <div class="job-card-top">
+                            <div class="company-row">
+                                <span class="avatar accent" aria-hidden="true">D</span>
+                                <div>
+                                    <h3>Customer Support Specialist</h3>
+                                    <div class="job-meta">Data Insights Corp</div>
+                                </div>
+                            </div>
+                            <button class="save-btn" type="button" aria-pressed="false"
+                                aria-label="Save Customer Support Specialist">
+                                <i class="far fa-bookmark" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="job-meta"><i class="fas fa-location-dot" aria-hidden="true"></i> Remote, India
+                            &nbsp;•&nbsp; Full-time</div>
+                        <p class="job-desc">Be the first friendly voice customers hear — solve problems and feed
+                            insights back to product.</p>
+                        <div class="job-tags">
+                            <span class="tag">Support</span>
+                            <span class="tag">Zendesk</span>
+                            <span class="tag">Communication</span>
+                        </div>
+                        <div class="job-footer">
+                            <span class="badge badge-warning">New</span>
+                            <button class="btn btn-sm btn-primary apply-button" type="button">Apply now</button>
+                        </div>
+                    </article>
                 </div>
 
                 <div class="text-center" style="margin-top: var(--space-10);" data-reveal>
-                    <a href="#" class="btn btn-secondary">View all jobs <i class="fas fa-arrow-right"
+                    <a href="#" class="btn btn-secondary" data-view-all>View all jobs <i class="fas fa-arrow-right"
                             aria-hidden="true"></i></a>
                 </div>
             </div>
@@ -654,31 +718,6 @@
     <div id="footer-placeholder"></div>
 
     <script src="js/header.js"></script>
-    <script>
-        // Demo-only interactions: bookmark toggle + apply toast
-        document.addEventListener('click', function (e) {
-            var saveBtn = e.target.closest('.save-btn');
-            if (saveBtn) {
-                var pressed = saveBtn.getAttribute('aria-pressed') === 'true';
-                saveBtn.setAttribute('aria-pressed', String(!pressed));
-                var icon = saveBtn.querySelector('i');
-                if (icon) icon.className = pressed ? 'far fa-bookmark' : 'fas fa-bookmark';
-                return;
-            }
-
-            var applyBtn = e.target.closest('.apply-button');
-            if (applyBtn) {
-                window.showToast && window.showToast(
-                    'Applications are a demo — connect the backend to apply.', 'success');
-            }
-        });
-
-        // Hero search is visual only
-        document.querySelector('.hero-search').addEventListener('submit', function (e) {
-            e.preventDefault();
-            document.getElementById('featured-jobs').scrollIntoView({ behavior: 'smooth' });
-        });
-    </script>
 </body>
 
 </html>

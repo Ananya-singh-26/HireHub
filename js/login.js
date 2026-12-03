@@ -212,15 +212,59 @@
         });
     });
 
-    /* Social buttons — visual only */
+    /* Social buttons — respond honestly until OAuth is configured */
     document.querySelectorAll('.social-btn').forEach(function (btn) {
         btn.addEventListener('click', function (e) {
             e.preventDefault();
+            var provider = btn.dataset.provider || 'This provider';
+            var text = provider + ' sign-in needs OAuth on the backend — use email sign-in for now.';
             window.showToast
-                ? window.showToast(btn.dataset.provider + ' sign-in is a demo.', 'success')
-                : showMessage(btn.dataset.provider + ' sign-in is a demo.', 'success');
+                ? window.showToast(text, 'error')
+                : showMessage(text, 'error');
         });
     });
+
+    /* Forgot password — reveal the inline reset form, validate, confirm */
+    (function forgotPassword() {
+        var link = document.getElementById('forgot-link');
+        var form = document.getElementById('forgot-form');
+        if (!link || !form) return;
+
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            form.hidden = !form.hidden;
+            if (!form.hidden) {
+                form.querySelector('#forgot-email').focus();
+                link.textContent = 'Hide reset form';
+            } else {
+                link.textContent = 'Forgot your password?';
+            }
+        });
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var input = form.querySelector('#forgot-email');
+            var field = input.closest('.field');
+            var valid = isEmail(input.value.trim());
+
+            field.classList.toggle('has-error', !valid);
+            input.setAttribute('aria-invalid', valid ? 'false' : 'true');
+            if (!valid) {
+                input.focus();
+                return;
+            }
+
+            // No password-reset endpoint yet — confirm the flow end-to-end
+            showMessage(
+                'If an account exists for ' + input.value.trim() +
+                ', a reset link would be sent once POST /forgot-password is connected.',
+                'success'
+            );
+            form.hidden = true;
+            link.textContent = 'Forgot your password?';
+            input.value = '';
+        });
+    })();
 
     /* ================= Registration ================= */
 

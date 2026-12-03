@@ -49,10 +49,10 @@
                 HireHub
             </a>
             <nav aria-label="Dashboard">
-                <a href="#" aria-current="page">Dashboard</a>
+                <a href="#main" aria-current="page">Dashboard</a>
                 <a href="#post-job">Post a Job</a>
                 <a href="#my-postings">Job Postings</a>
-                <a href="#">Applicants</a>
+                <a href="#applicants">Applicants</a>
                 <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
                     <i class="fas fa-moon" aria-hidden="true"></i>
                 </button>
@@ -75,26 +75,26 @@
                 </a>
             </div>
 
-            <!-- ============ Stat cards (placeholder values) ============ -->
+            <!-- ============ Stat cards (driven by your postings) ============ -->
             <div class="dashboard-stats" aria-label="Hiring stats" data-reveal-stagger>
                 <div class="dash-stat">
                     <span class="icon" aria-hidden="true"><i class="fas fa-briefcase"></i></span>
                     <div>
-                        <span class="value">0</span>
+                        <span class="value" id="stat-postings">0</span>
                         <span class="label">Active Postings</span>
                     </div>
                 </div>
                 <div class="dash-stat">
                     <span class="icon accent" aria-hidden="true"><i class="fas fa-eye"></i></span>
                     <div>
-                        <span class="value">0</span>
+                        <span class="value" id="stat-views">0</span>
                         <span class="label">Total Views</span>
                     </div>
                 </div>
                 <div class="dash-stat">
                     <span class="icon success" aria-hidden="true"><i class="fas fa-user-check"></i></span>
                     <div>
-                        <span class="value">0</span>
+                        <span class="value" id="stat-applicants">0</span>
                         <span class="label">Applicants</span>
                     </div>
                 </div>
@@ -112,7 +112,7 @@
                 <section class="card" id="post-job" aria-labelledby="post-job-heading">
                     <div class="panel-title">
                         <h2 id="post-job-heading">Post a New Job</h2>
-                        <span class="badge badge-warning">Demo</span>
+                        <span class="badge badge-primary">Live</span>
                     </div>
                     <p class="panel-subtitle">Fill out the details below to find your next great hire.</p>
 
@@ -165,20 +165,22 @@
 
                         <p class="placeholder-note full-width">
                             <i class="fas fa-circle-info" aria-hidden="true"></i>
-                            This form is a visual demo — connect it to the backend
-                            <code>POST /jobs</code> endpoint to publish listings.
+                            Listings are saved in this browser. Connect the backend
+                            <code>POST /jobs</code> endpoint to publish them to candidates.
                         </p>
                     </form>
                 </section>
 
-                <!-- ============ Your postings (empty state) ============ -->
+                <!-- ============ Your postings ============ -->
                 <section class="card" id="my-postings" aria-labelledby="postings-heading">
                     <div class="panel-title">
                         <h2 id="postings-heading">Your Postings</h2>
                     </div>
-                    <p class="panel-subtitle">Jobs you've published will appear here.</p>
+                    <p class="panel-subtitle">Jobs you've published appear here — delete any of them at any time.</p>
 
-                    <div class="empty-state">
+                    <div class="posting-list" id="postings-list" hidden></div>
+
+                    <div class="empty-state" id="postings-empty">
                         <div class="empty-icon"><i class="fas fa-folder-open" aria-hidden="true"></i></div>
                         <h3>No job postings yet</h3>
                         <p>You haven't posted any jobs. Create your first listing and start meeting candidates.</p>
@@ -186,6 +188,21 @@
                     </div>
                 </section>
             </div>
+
+            <!-- ============ Applicants (empty until the backend is wired) ============ -->
+            <section class="card" id="applicants" aria-labelledby="applicants-heading" style="margin-top: var(--space-8);" data-reveal>
+                <div class="panel-title">
+                    <h2 id="applicants-heading">Applicants</h2>
+                </div>
+                <p class="panel-subtitle">Candidates who apply to your listings show up here.</p>
+
+                <div class="empty-state">
+                    <div class="empty-icon"><i class="fas fa-user-clock" aria-hidden="true"></i></div>
+                    <h3>No applicants yet</h3>
+                    <p>Once your postings receive applications, review and manage them here.</p>
+                    <a href="#post-job" class="btn btn-primary">Post a job to get started</a>
+                </div>
+            </section>
 
             <!-- ============ Hiring funnel (illustrative demo data) ============ -->
             <section class="card" aria-labelledby="funnel-heading" style="margin-top: var(--space-8);" data-reveal>
@@ -254,13 +271,151 @@
             window.location.href = 'login.html';
         });
 
-        // Post-job form is a visual demo — no backend wiring yet
-        document.querySelector('#post-job form').addEventListener('submit', function (e) {
-            e.preventDefault();
-            if (window.showToast) {
-                window.showToast('Demo only — connect POST /jobs to publish listings.', 'success');
+        /* --------------------------------------------------------
+           Post-a-Job — real local CRUD
+           --------------------------------------------------------
+           Listings persist in localStorage ('hh_jobs'), render into
+           "Your Postings" with delete, and drive the stat cards.
+           Swap the storage helpers for POST /jobs when the backend
+           lands — the form/markup contracts stay identical. */
+        (function postings() {
+            var LS_JOBS = 'hh_jobs';
+            var form = document.querySelector('#post-job form');
+            var listHost = document.getElementById('postings-list');
+            var emptyState = document.getElementById('postings-empty');
+            var statPostings = document.getElementById('stat-postings');
+            var statViews = document.getElementById('stat-views');
+            var statApplicants = document.getElementById('stat-applicants');
+
+            function load() {
+                try { return JSON.parse(localStorage.getItem(LS_JOBS)) || []; }
+                catch (e) { return []; }
             }
-        });
+            function saveAll(list) {
+                try { localStorage.setItem(LS_JOBS, JSON.stringify(list)); } catch (e) { /* private */ }
+            }
+            function escapeHtml(s) {
+                return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+
+            function render() {
+                var jobs = load();
+
+                // Stats
+                if (statPostings) statPostings.textContent = jobs.length;
+                if (statViews) statViews.textContent = jobs.reduce(function (n, j) { return n + (j.views || 0); }, 0);
+                if (statApplicants) statApplicants.textContent = jobs.reduce(function (n, j) { return n + (j.applicants || 0); }, 0);
+
+                if (!listHost) return;
+
+                if (!jobs.length) {
+                    listHost.innerHTML = '';
+                    listHost.hidden = true;
+                    if (emptyState) emptyState.classList.remove('dashboard-empty-hidden');
+                    return;
+                }
+
+                listHost.hidden = false;
+                if (emptyState) emptyState.classList.add('dashboard-empty-hidden');
+
+                listHost.innerHTML = jobs.map(function (j) {
+                    var tags = (j.tags || []).map(function (t) {
+                        return '<span class="tag">' + escapeHtml(t) + '</span>';
+                    }).join('');
+                    return '<article class="posting-item">' +
+                        '<div>' +
+                        '<h4>' + escapeHtml(j.title) + '</h4>' +
+                        '<div class="posting-meta">' +
+                        escapeHtml(j.location || 'Remote') + ' &nbsp;•&nbsp; ' + escapeHtml(j.typeLabel || 'Full-time') +
+                        ' &nbsp;•&nbsp; Posted ' + escapeHtml(j.postedAt) +
+                        '</div>' +
+                        (tags ? '<div class="job-tags">' + tags + '</div>' : '') +
+                        '</div>' +
+                        '<div class="posting-actions">' +
+                        '<button type="button" data-del="' + j.id + '" aria-label="Delete ' + escapeHtml(j.title) + '">' +
+                        '<i class="fas fa-trash" aria-hidden="true"></i> Delete</button>' +
+                        '</div>' +
+                        '</article>';
+                }).join('');
+            }
+
+            if (listHost) {
+                listHost.addEventListener('click', function (e) {
+                    var btn = e.target.closest('[data-del]');
+                    if (!btn) return;
+                    var jobs = load().filter(function (j) { return j.id !== btn.dataset.del; });
+                    saveAll(jobs);
+                    render();
+                    if (window.showToast) window.showToast('Posting removed.', 'success');
+                });
+            }
+
+            if (form) {
+                var titleField = form.querySelector('#job-title');
+                var descField = form.querySelector('#job-description');
+
+                function markInvalid(input, bad) {
+                    input.closest('.field').classList.toggle('has-error', bad);
+                    input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+                }
+
+                form.addEventListener('input', function (e) {
+                    var f = e.target.closest('.field');
+                    if (f && f.classList.contains('has-error')) {
+                        f.classList.remove('has-error');
+                        e.target.setAttribute('aria-invalid', 'false');
+                    }
+                });
+
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    var titleBad = !titleField.value.trim();
+                    var descBad = !descField.value.trim();
+                    markInvalid(titleField, titleBad);
+                    markInvalid(descField, descBad);
+
+                    if (titleBad || descBad) {
+                        (titleBad ? titleField : descField).focus();
+                        if (window.showToast) window.showToast('Title and description are required.', 'error');
+                        return;
+                    }
+
+                    var typeSelect = form.querySelector('#job-type');
+                    var typeLabel = typeSelect.options[typeSelect.selectedIndex].text;
+                    var tags = (form.querySelector('#job-tags').value || '')
+                        .split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+
+                    var jobs = load();
+                    jobs.unshift({
+                        id: 'job-' + Date.now(),
+                        title: titleField.value.trim(),
+                        location: form.querySelector('#job-location').value.trim(),
+                        type: typeSelect.value,
+                        typeLabel: typeLabel,
+                        description: descField.value.trim(),
+                        tags: tags,
+                        postedAt: new Date().toLocaleDateString('en-IN', {
+                            day: 'numeric', month: 'short', year: 'numeric'
+                        }),
+                        views: 0,
+                        applicants: 0
+                    });
+                    saveAll(jobs);
+                    render();
+                    form.reset();
+
+                    if (window.showToast) {
+                        window.showToast('Job posted! It\'s live in Your Postings.', 'success');
+                    }
+                    var postingsSection = document.getElementById('my-postings');
+                    if (postingsSection) postingsSection.scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+
+            render();
+        })();
     </script>
 </body>
 

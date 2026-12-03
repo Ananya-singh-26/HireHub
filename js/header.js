@@ -108,7 +108,7 @@
             }
         });
 
-        /* --- Mobile search: tap the icon to reveal the input --- */
+        /* --- Header search: filter the homepage job grid --- */
         var searchForm = document.querySelector('.search-container form');
         var searchIcon = document.querySelector('.search-container .fa-search');
         var searchInput = document.querySelector('.search-container input');
@@ -130,9 +130,21 @@
                 }
             });
 
-            // Visual-only search — no backend to query
+            // Search filters the featured-jobs grid: on the homepage it
+            // applies in place, elsewhere it deep-links to index.html?q=…
             searchForm.addEventListener('submit', function (e) {
                 e.preventDefault();
+                var q = searchInput ? searchInput.value.trim() : '';
+                var here = window.location.pathname.split('/').pop() || 'index.html';
+                if (here === 'index.html' || here === '') {
+                    // Same page — let jobs.js handle it via the URL so the
+                    // behaviour is identical to a deep link
+                    if (q) {
+                        window.location.href = 'index.html?q=' + encodeURIComponent(q);
+                    }
+                } else if (q) {
+                    window.location.href = 'index.html?q=' + encodeURIComponent(q);
+                }
             });
         }
 
@@ -192,16 +204,42 @@
         }
     }
 
-    /* ---------- 4. Newsletter (visual only) ---------- */
+    /* ---------- 4. Newsletter — validated + persisted ---------- */
     function initNewsletter() {
         document.querySelectorAll('.newsletter-form').forEach(function (form) {
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 var input = form.querySelector('input');
-                if (input && input.value.trim()) {
-                    window.showToast && window.showToast('Thanks! Newsletter signup is a demo.', 'success');
-                    input.value = '';
+                if (!input) return;
+
+                var email = input.value.trim();
+                var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+                if (!valid) {
+                    input.setAttribute('aria-invalid', 'true');
+                    input.style.borderColor = 'var(--color-error, #dc2626)';
+                    if (window.showToast) window.showToast('Please enter a valid email address.', 'error');
+                    input.focus();
+                    return;
                 }
+
+                input.removeAttribute('aria-invalid');
+                input.style.borderColor = '';
+
+                // Persist the subscription locally (no mailing backend yet)
+                try {
+                    var list = JSON.parse(localStorage.getItem('hh_subscribers') || '[]');
+                    if (list.indexOf(email) === -1) {
+                        list.push(email);
+                        localStorage.setItem('hh_subscribers', JSON.stringify(list));
+                    }
+                } catch (err) { /* private mode */ }
+
+                var note = form.parentNode.querySelector('.newsletter-note');
+                if (note) note.textContent = 'You\'re subscribed — welcome aboard!';
+
+                if (window.showToast) window.showToast('Subscribed! Career tips are on the way.', 'success');
+                input.value = '';
             });
         });
     }

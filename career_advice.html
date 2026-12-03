@@ -23,8 +23,12 @@
     <link rel="stylesheet" href="css/pages.css" />
     <link rel="stylesheet" href="css/motion.css" />
 
+    <link rel="stylesheet" href="css/tools.css" />
+
     <script src="js/theme.js"></script>
     <script src="js/motion.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/career-tools.js" defer></script>
 </head>
 
 <body>
@@ -99,26 +103,26 @@
                                 passions and skills.</p>
 
                             <div class="card-grid">
-                                <a href="#" class="card card-hover resource-card">
+                                <a href="#" class="card card-hover resource-card" data-tool="skills-quiz">
                                     <h3>Skills &amp; Strengths Quiz</h3>
                                     <p>Identify your top professional and personal skills to highlight on your resume.
                                     </p>
                                     <span class="resource-link">Take the Quiz <i class="fas fa-arrow-right"
                                             aria-hidden="true"></i></span>
                                 </a>
-                                <a href="#" class="card card-hover resource-card">
+                                <a href="#" class="card card-hover resource-card" data-tool="personality-quiz">
                                     <h3>Interest &amp; Personality Profiler</h3>
                                     <p>Discover careers that match your personality and what you love to do.</p>
                                     <span class="resource-link">Find Your Path <i class="fas fa-arrow-right"
                                             aria-hidden="true"></i></span>
                                 </a>
-                                <a href="#" class="card card-hover resource-card">
+                                <a href="#" class="card card-hover resource-card" data-tool="career-library">
                                     <h3>Career Profiles Library</h3>
                                     <p>Explore a day in the life, salary, and outlook for various professions.</p>
                                     <span class="resource-link">Explore Careers <i class="fas fa-arrow-right"
                                             aria-hidden="true"></i></span>
                                 </a>
-                                <a href="#" class="card card-hover resource-card">
+                                <a href="#" class="card card-hover resource-card" data-tool="industries">
                                     <h3>Industry Deep Dives</h3>
                                     <p>Learn about key roles and trends in major industries like IT, Healthcare, and
                                         more.</p>
@@ -136,26 +140,26 @@
                             </p>
 
                             <div class="card-grid">
-                                <a href="#" class="card card-hover resource-card">
+                                <a href="#" class="card card-hover resource-card" data-tool="resume-builder">
                                     <h3>Interactive Resume Builder</h3>
                                     <p>Build a professional, ATS-friendly resume step-by-step in minutes.</p>
                                     <span class="resource-link">Start Building <i class="fas fa-arrow-right"
                                             aria-hidden="true"></i></span>
                                 </a>
-                                <a href="#" class="card card-hover resource-card">
+                                <a href="#" class="card card-hover resource-card" data-tool="templates">
                                     <h3>ATS-Optimized Templates</h3>
                                     <p>Download templates designed to pass screening software and impress recruiters.
                                     </p>
                                     <span class="resource-link">Get Templates <i class="fas fa-arrow-right"
                                             aria-hidden="true"></i></span>
                                 </a>
-                                <a href="#" class="card card-hover resource-card">
+                                <a href="#" class="card card-hover resource-card" data-tool="cover-letter">
                                     <h3>Cover Letter Guides</h3>
                                     <p>Learn to write persuasive cover letters that tell your unique story.</p>
                                     <span class="resource-link">Read Guides <i class="fas fa-arrow-right"
                                             aria-hidden="true"></i></span>
                                 </a>
-                                <a href="#" class="card card-hover resource-card">
+                                <a href="#" class="card card-hover resource-card" data-tool="linkedin-checklist">
                                     <h3>LinkedIn Profile Optimization</h3>
                                     <p>Use our checklist to create a standout profile that attracts opportunities.</p>
                                     <span class="resource-link">Optimize Profile <i class="fas fa-arrow-right"
@@ -164,14 +168,32 @@
                             </div>
                         </div>
 
-                        <!-- Panel 3: Interview Mastery (content not written yet) -->
+                        <!-- Panel 3: Interview Mastery -->
                         <div class="tab-content tab-panel hidden" id="tab3" role="tabpanel"
                             aria-labelledby="tab-tab3" tabindex="0">
                             <h2>Interview Mastery</h2>
                             <p>Prepare, practise and perform your best in every interview.</p>
-                            <div class="placeholder-note">
-                                <i class="fas fa-circle-info" aria-hidden="true"></i>
-                                Interview guides are coming soon — check back shortly.
+
+                            <div class="card-grid">
+                                <a href="#" class="card card-hover resource-card" data-tool="interview-qa">
+                                    <h3>Interview Question Bank</h3>
+                                    <p>The questions that show up in almost every interview — and what strong answers
+                                        contain.</p>
+                                    <span class="resource-link">Open Question Bank <i class="fas fa-arrow-right"
+                                            aria-hidden="true"></i></span>
+                                </a>
+                                <a href="#" class="card card-hover resource-card" data-tool="star-guide">
+                                    <h3>STAR Method Guide</h3>
+                                    <p>Structure every behavioural answer in four steps so your stories land.</p>
+                                    <span class="resource-link">Learn STAR <i class="fas fa-arrow-right"
+                                            aria-hidden="true"></i></span>
+                                </a>
+                                <a href="#" class="card card-hover resource-card" data-tool="interview-day">
+                                    <h3>Interview Day Checklist</h3>
+                                    <p>Research, tech setup and follow-up — a saved checklist for the big day.</p>
+                                    <span class="resource-link">Open Checklist <i class="fas fa-arrow-right"
+                                            aria-hidden="true"></i></span>
+                                </a>
                             </div>
                         </div>
 
@@ -180,9 +202,26 @@
                             aria-labelledby="tab-tab4" tabindex="0">
                             <h2>Offer &amp; Growth</h2>
                             <p>Negotiate offers and keep growing after you're hired.</p>
-                            <div class="placeholder-note">
-                                <i class="fas fa-circle-info" aria-hidden="true"></i>
-                                Salary negotiation resources are coming soon — check back shortly.
+
+                            <div class="card-grid">
+                                <a href="#" class="card card-hover resource-card" data-tool="negotiation">
+                                    <h3>Salary Negotiation Playbook</h3>
+                                    <p>Research your number, anchor the conversation and get it in writing.</p>
+                                    <span class="resource-link">Read the Playbook <i class="fas fa-arrow-right"
+                                            aria-hidden="true"></i></span>
+                                </a>
+                                <a href="#" class="card card-hover resource-card" data-tool="offer-compare">
+                                    <h3>Offer Comparison Calculator</h3>
+                                    <p>Enter two offers side by side and see totals, equity and the verdict.</p>
+                                    <span class="resource-link">Compare Offers <i class="fas fa-arrow-right"
+                                            aria-hidden="true"></i></span>
+                                </a>
+                                <a href="#" class="card card-hover resource-card" data-tool="career-library">
+                                    <h3>Grow Into Your Next Role</h3>
+                                    <p>Explore the roles your current experience can lead toward next.</p>
+                                    <span class="resource-link">Explore Careers <i class="fas fa-arrow-right"
+                                            aria-hidden="true"></i></span>
+                                </a>
                             </div>
                         </div>
 
@@ -190,11 +229,10 @@
                         <div class="tab-content tab-panel hidden" id="tab5" role="tabpanel"
                             aria-labelledby="tab-tab5" tabindex="0">
                             <h2>Community &amp; Events</h2>
-                            <p>Meet peers, mentors and hiring managers at HireHub events.</p>
-                            <div class="placeholder-note">
-                                <i class="fas fa-circle-info" aria-hidden="true"></i>
-                                Our event calendar is coming soon — check back shortly.
-                            </div>
+                            <p>Meet peers, mentors and hiring managers at HireHub events. Registration is saved on
+                                this device.</p>
+
+                            <div class="tool-list" id="events-list"></div>
                         </div>
 
                     </div>

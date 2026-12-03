@@ -117,8 +117,25 @@
                             </div>
 
                             <div class="forgot-password">
-                                <a href="#">Forgot your password?</a>
+                                <a href="#" id="forgot-link">Forgot your password?</a>
                             </div>
+
+                            <!-- Password reset — revealed by #forgot-link (js/login.js) -->
+                            <form id="forgot-form" hidden novalidate>
+                                <div class="field">
+                                    <label for="forgot-email">Reset address</label>
+                                    <input id="forgot-email" name="forgot-email" type="email"
+                                        autocomplete="email" placeholder="you@example.com" required />
+                                    <span class="field-error">Please enter a valid email address.</span>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    Send reset link
+                                </button>
+                                <p style="font-size: var(--fs-sm); color: var(--color-text-muted); margin-top: var(--space-3);">
+                                    <i class="fas fa-circle-info" aria-hidden="true"></i>
+                                    Connect <code>POST /forgot-password</code> to send real reset emails.
+                                </p>
+                            </form>
 
                             <button type="submit" class="btn btn-primary submit-btn">
                                 Sign in <i class="fas fa-arrow-right" aria-hidden="true"></i>

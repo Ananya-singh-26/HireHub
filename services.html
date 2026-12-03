@@ -22,9 +22,12 @@
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/pages.css" />
     <link rel="stylesheet" href="css/motion.css" />
+    <link rel="stylesheet" href="css/tools.css" />
 
     <script src="js/theme.js"></script>
     <script src="js/motion.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/services-tools.js" defer></script>
 </head>
 
 <body>
@@ -50,6 +53,11 @@
             <h1>Professional Career &amp; Hiring Services</h1>
             <p>Accelerate your goals with expert-led services for job seekers and employers. Invest in your future
                 today.</p>
+            <p style="margin-top: var(--space-4);">
+                <a href="#" class="btn btn-secondary" data-show-bookings>
+                    <i class="fas fa-calendar-check" aria-hidden="true"></i> My bookings
+                </a>
+            </p>
         </section>
 
         <!-- ============ Tabs ============ -->
@@ -106,7 +114,8 @@
                                             target roles.</p>
                                     </div>
                                     <p class="price">₹4,999</p>
-                                    <button class="btn btn-primary btn-block" type="button">Get Started</button>
+                                    <button class="btn btn-primary btn-block" type="button"
+                                        data-book="Professional Resume Rewrite" data-price="₹4,999">Get Started</button>
                                 </article>
 
                                 <article class="card card-hover service-card">
@@ -116,7 +125,8 @@
                                             your professional brand.</p>
                                     </div>
                                     <p class="price">₹3,499</p>
-                                    <button class="btn btn-primary btn-block" type="button">Get Started</button>
+                                    <button class="btn btn-primary btn-block" type="button"
+                                        data-book="LinkedIn Profile Makeover" data-price="₹3,499">Get Started</button>
                                 </article>
                             </div>
                         </div>
@@ -136,7 +146,8 @@
                                             feedback.</p>
                                     </div>
                                     <p class="price">₹2,999</p>
-                                    <button class="btn btn-primary btn-block" type="button">Book a Session</button>
+                                    <button class="btn btn-primary btn-block" type="button"
+                                        data-book="Mock Interview Session" data-price="₹2,999">Book a Session</button>
                                 </article>
 
                                 <article class="card card-hover service-card">
@@ -146,7 +157,8 @@
                                             plan.</p>
                                     </div>
                                     <p class="price">₹7,999</p>
-                                    <button class="btn btn-primary btn-block" type="button">Book a Session</button>
+                                    <button class="btn btn-primary btn-block" type="button"
+                                        data-book="Career Coaching Package" data-price="₹7,999">Book a Session</button>
                                 </article>
                             </div>
                         </div>
@@ -165,7 +177,8 @@
                                         <p>A single 30-day job posting visible to all candidates on our platform.</p>
                                     </div>
                                     <p class="price">₹1,999</p>
-                                    <button class="btn btn-primary btn-block" type="button">Post Job</button>
+                                    <button class="btn btn-primary btn-block" type="button"
+                                        data-book="Single Job Post" data-price="₹1,999">Post Job</button>
                                 </article>
 
                                 <article class="card card-hover service-card" style="border-color: var(--color-primary); border-width: 2px;">
@@ -176,19 +189,51 @@
                                             newsletter.</p>
                                     </div>
                                     <p class="price">₹7,999</p>
-                                    <button class="btn btn-primary btn-block" type="button">Post Job</button>
+                                    <button class="btn btn-primary btn-block" type="button"
+                                        data-book="Featured Job Pack (5 Posts)" data-price="₹7,999">Post Job</button>
                                 </article>
                             </div>
                         </div>
 
-                        <!-- Panel 4: Recruitment Solutions (content not written yet) -->
+                        <!-- Panel 4: Recruitment Solutions -->
                         <div class="tab-content tab-panel hidden" id="tab4" role="tabpanel"
                             aria-labelledby="tab-tab4" tabindex="0">
                             <h2>Recruitment Solutions</h2>
-                            <p>End-to-end hiring support for growing teams.</p>
-                            <div class="placeholder-note">
-                                <i class="fas fa-circle-info" aria-hidden="true"></i>
-                                Full details for this service are coming soon — check back shortly.
+                            <p>End-to-end hiring support for growing teams. Pick the level of involvement you need —
+                                every booking gets a reference number and a confirmation on this device.</p>
+
+                            <div class="card-grid">
+                                <article class="card card-hover service-card">
+                                    <div>
+                                        <h3>Sourcing Sprint</h3>
+                                        <p>15 pre-screened candidates delivered for one role within 10 working days.</p>
+                                    </div>
+                                    <p class="price">₹24,999</p>
+                                    <button class="btn btn-primary btn-block" type="button"
+                                        data-book="Sourcing Sprint" data-price="₹24,999">Get Started</button>
+                                </article>
+
+                                <article class="card card-hover service-card">
+                                    <div>
+                                        <h3>Fractional Recruiter</h3>
+                                        <p>A dedicated recruiter embedded with your team, month to month — full pipeline
+                                            ownership.</p>
+                                    </div>
+                                    <p class="price">₹60,000<small>/month</small></p>
+                                    <button class="btn btn-primary btn-block" type="button"
+                                        data-book="Fractional Recruiter" data-price="₹60,000/month">Talk to Sales</button>
+                                </article>
+
+                                <article class="card card-hover service-card">
+                                    <div>
+                                        <h3>Managed Hiring</h3>
+                                        <p>We run the entire process — JD writing, sourcing, scheduling and offer
+                                            stage — you just interview and decide.</p>
+                                    </div>
+                                    <p class="price">15%<small> of first-year CTC</small></p>
+                                    <button class="btn btn-primary btn-block" type="button"
+                                        data-book="Managed Hiring" data-price="15% of first-year CTC">Talk to Sales</button>
+                                </article>
                             </div>
                         </div>
 
