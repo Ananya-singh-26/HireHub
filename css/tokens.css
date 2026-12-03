@@ -108,12 +108,28 @@
   --z-overlay: 300;
   --z-modal: 400;
   --z-toast: 500;
+  --z-progress: 450;    /* scroll progress bar (above navbar) */
+  --z-cursor: 600;      /* custom cursor ring (pointer-events: none) */
+  --z-preloader: 700;   /* logo intro overlay */
 
   /* --- Motion ----------------------------------------------- */
   --dur-fast: 150ms;
   --dur-normal: 200ms;
   --dur-slow: 250ms;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Extended motion scale — used by css/motion.css + js/motion.js */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 300ms;
+  --dur-4: 500ms;
+  --dur-5: 800ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);          /* expo-out: snappy reveals */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);      /* smooth section transitions */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);   /* gentle overshoot */
+  --stagger: 80ms;                                     /* reveal step between siblings */
+  --reveal-distance: 24px;                             /* scroll-reveal rise distance */
+  --marquee-duration: 40s;                             /* category/logo marquee loop */
 
   /* --- Layout ----------------------------------------------- */
   --container: 1200px;

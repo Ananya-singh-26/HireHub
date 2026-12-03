@@ -23,12 +23,28 @@
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/pages.css" />
+    <!-- Motion layer -->
+    <link rel="stylesheet" href="css/motion.css" />
 
     <script src="js/theme.js"></script>
+    <!-- Confetti for the registration success moment (login page only) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js" defer></script>
+    <script src="js/motion.js" defer></script>
 </head>
 
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Logo stroke-draw intro — once per session, click/Esc to skip -->
+    <div class="preloader" aria-hidden="true">
+        <svg class="preloader-mark" viewBox="0 0 120 90" fill="none" stroke="#a5b4fc" stroke-width="5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path class="d1" pathLength="100"
+                d="M14 30 h92 a6 6 0 0 1 6 6 v38 a6 6 0 0 1 -6 6 H14 a6 6 0 0 1 -6 -6 V36 a6 6 0 0 1 6 -6 z" />
+            <path class="d2" pathLength="100" d="M46 30 v-8 a8 8 0 0 1 8 -8 h12 a8 8 0 0 1 8 8 v8" />
+            <path class="d3" pathLength="100" d="M8 47 h104" />
+        </svg>
+    </div>
 
     <main id="main" class="auth-layout">
         <!-- ============ Brand panel (desktop only) ============ -->
@@ -73,90 +89,101 @@
                 <!-- Feedback -->
                 <div id="message-box" class="message-box" role="alert" aria-live="assertive"></div>
 
-                <!-- Login form -->
-                <div id="login-form-container" class="form-container active">
-                    <form id="login-form" novalidate>
-                        <h2>Sign In</h2>
+                <!-- Login ↔ register flip (3D rotate orchestrated by login.js) -->
+                <div class="forms-flip">
+                    <!-- Login form -->
+                    <div id="login-form-container" class="form-container active">
+                        <form id="login-form" novalidate>
+                            <h2>Sign In</h2>
 
-                        <div class="field">
-                            <label for="login-email">Email address</label>
-                            <input id="login-email" name="email" type="email" autocomplete="email"
-                                placeholder="you@example.com" required />
-                            <span class="field-error">Please enter a valid email address.</span>
-                        </div>
-
-                        <div class="field">
-                            <label for="login-password">Password</label>
-                            <div class="password-wrap">
-                                <input id="login-password" name="password" type="password"
-                                    autocomplete="current-password" required />
-                                <button type="button" class="password-toggle"
-                                    data-target="login-password" aria-label="Show password">
-                                    <i class="far fa-eye" aria-hidden="true"></i>
-                                </button>
+                            <div class="field">
+                                <label for="login-email">Email address</label>
+                                <input id="login-email" name="email" type="email" autocomplete="email"
+                                    placeholder="you@example.com" required />
+                                <span class="field-error">Please enter a valid email address.</span>
                             </div>
-                            <span class="field-error">Please enter your password.</span>
-                        </div>
 
-                        <div class="forgot-password">
-                            <a href="#">Forgot your password?</a>
-                        </div>
+                            <div class="field">
+                                <label for="login-password">Password</label>
+                                <div class="password-wrap">
+                                    <input id="login-password" name="password" type="password"
+                                        autocomplete="current-password" placeholder="" required />
+                                    <button type="button" class="password-toggle"
+                                        data-target="login-password" aria-label="Show password">
+                                        <i class="far fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <span class="field-error">Please enter your password.</span>
+                            </div>
 
-                        <button type="submit" class="btn btn-primary submit-btn">
-                            Sign in <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                        </button>
-                    </form>
+                            <div class="forgot-password">
+                                <a href="#">Forgot your password?</a>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary submit-btn">
+                                Sign in <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Registration form -->
+                    <div id="register-form-container" class="form-container">
+                        <form id="register-form" novalidate>
+                            <h2>Create Account</h2>
+
+                            <div class="field">
+                                <label for="register-name" id="name-label">Full Name</label>
+                                <input id="register-name" name="name" type="text" required placeholder="Jane Doe" />
+                                <span class="field-error">This field is required.</span>
+                            </div>
+
+                            <div class="field">
+                                <label for="register-email">Email address</label>
+                                <input id="register-email" name="email" type="email" autocomplete="email"
+                                    placeholder="you@example.com" required />
+                                <span class="field-error">Please enter a valid email address.</span>
+                            </div>
+
+                            <div class="field">
+                                <label for="register-password">Password</label>
+                                <div class="password-wrap">
+                                    <input id="register-password" name="password" type="password"
+                                        autocomplete="new-password" placeholder="" required />
+                                    <button type="button" class="password-toggle"
+                                        data-target="register-password" aria-label="Show password">
+                                        <i class="far fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <span class="field-help">At least 8 characters.</span>
+                                <span class="field-error">Please enter a password (min 8 characters).</span>
+                            </div>
+
+                            <div class="field">
+                                <label for="register-confirm-password">Confirm Password</label>
+                                <div class="password-wrap">
+                                    <input id="register-confirm-password" name="confirm-password" type="password"
+                                        autocomplete="new-password" placeholder="" required />
+                                    <button type="button" class="password-toggle"
+                                        data-target="register-confirm-password" aria-label="Show password">
+                                        <i class="far fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <span class="field-error">Passwords do not match.</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary submit-btn">
+                                Create Account <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </div>
                 </div>
 
-                <!-- Registration form -->
-                <div id="register-form-container" class="form-container">
-                    <form id="register-form" novalidate>
-                        <h2>Create Account</h2>
-
-                        <div class="field">
-                            <label for="register-name" id="name-label">Full Name</label>
-                            <input id="register-name" name="name" type="text" required placeholder="Jane Doe" />
-                            <span class="field-error">This field is required.</span>
-                        </div>
-
-                        <div class="field">
-                            <label for="register-email">Email address</label>
-                            <input id="register-email" name="email" type="email" autocomplete="email"
-                                placeholder="you@example.com" required />
-                            <span class="field-error">Please enter a valid email address.</span>
-                        </div>
-
-                        <div class="field">
-                            <label for="register-password">Password</label>
-                            <div class="password-wrap">
-                                <input id="register-password" name="password" type="password"
-                                    autocomplete="new-password" required />
-                                <button type="button" class="password-toggle"
-                                    data-target="register-password" aria-label="Show password">
-                                    <i class="far fa-eye" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                            <span class="field-help">At least 8 characters.</span>
-                            <span class="field-error">Please enter a password (min 8 characters).</span>
-                        </div>
-
-                        <div class="field">
-                            <label for="register-confirm-password">Confirm Password</label>
-                            <div class="password-wrap">
-                                <input id="register-confirm-password" name="confirm-password" type="password"
-                                    autocomplete="new-password" required />
-                                <button type="button" class="password-toggle"
-                                    data-target="register-confirm-password" aria-label="Show password">
-                                    <i class="far fa-eye" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                            <span class="field-error">Passwords do not match.</span>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary submit-btn">
-                            Create Account <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                        </button>
-                    </form>
+                <!-- Registration success overlay — SVG check draw (shown by login.js) -->
+                <div class="success-burst" id="success-burst" hidden aria-hidden="true">
+                    <svg viewBox="0 0 120 120" focusable="false">
+                        <circle class="check-circle" cx="60" cy="60" r="52" pathLength="100" />
+                        <path class="check-mark" d="M38 62 L54 78 L84 44" pathLength="100" />
+                    </svg>
                 </div>
 
                 <!-- Separator -->

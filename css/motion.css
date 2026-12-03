@@ -1,0 +1,954 @@
+/* ============================================================
+   HireHub — Motion layer
+   ------------------------------------------------------------
+   All animation styles live here (loaded AFTER pages.css so
+   it can restyle page components for animated variants).
+
+   Rules:
+   - Everything is gated behind html.js-motion (added by
+     js/motion.js only when JS runs and reduced-motion is NOT
+     requested) so content is never hidden if JS fails.
+   - Infinite loops get .is-offscreen → animation-play-state:
+     paused (toggled by IntersectionObserver in motion.js).
+   - transform/opacity only where possible.
+   ============================================================ */
+
+/* ============================================================
+   1. Scroll progress bar (injected by motion.js)
+   ============================================================ */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: var(--z-progress);
+  pointer-events: none;
+}
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--color-primary), #22d3ee, var(--color-accent));
+}
+
+/* ============================================================
+   2. Preloader — logo stroke-draw (once per session)
+   Markup is static in each page; hidden instantly by
+   .skip-preload (session gate in js/theme.js) or reduced
+   motion. CSS animation self-destructs even if JS dies.
+   ============================================================ */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  display: grid;
+  place-items: center;
+  background: var(--color-hero-from);
+  animation: preloader-out var(--dur-4) var(--ease) 1.05s forwards;
+}
+.preloader .preloader-mark {
+  width: min(46vw, 190px);
+  height: auto;
+  overflow: visible;
+}
+.preloader .preloader-mark path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: stroke-draw 0.9s var(--ease-out) forwards;
+}
+.preloader .preloader-mark .d2 { animation-delay: 0.15s; }
+.preloader .preloader-mark .d3 { animation-delay: 0.3s; }
+
+@keyframes stroke-draw { to { stroke-dashoffset: 0; } }
+@keyframes preloader-out {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+.skip-preload .preloader,
+.preloader.skipped { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader { display: none; }
+}
+
+/* ============================================================
+   3. Navbar — shrink + frosted glass, link underlines,
+   hamburger morph, theme-toggle spin
+   ============================================================ */
+.navbar {
+  transition: background-color var(--dur-3) var(--ease),
+              box-shadow var(--dur-3) var(--ease),
+              backdrop-filter var(--dur-3) var(--ease);
+}
+
+.navbar.scrolled {
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(1.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow: var(--shadow-md);
+}
+.navbar.scrolled .container { min-height: 60px; }
+.navbar.scrolled .logo .logo-image { height: 34px; }
+.logo .logo-image { transition: height var(--dur-3) var(--ease-out); }
+
+/* Sliding link underlines */
+.nav-menu a { position: relative; }
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.3rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+.nav-menu a:hover::after,
+.nav-menu a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* Hamburger → X morph: JS pulses the icon and swaps
+   fa-bars ↔ fa-xmark at the midpoint, so keyframes only
+   need a scale pulse (no rotation to conflict with). */
+.hamburger-menu i {
+  display: inline-block;
+  transition: transform var(--dur-3) var(--ease-spring);
+}
+.hamburger-menu.icon-swap i { animation: icon-swap var(--dur-3) var(--ease-spring); }
+@keyframes icon-swap {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.15); }
+  100% { transform: scale(1); }
+}
+
+/* Dark-mode toggle: half-spin + icon morph */
+.theme-toggle i { display: inline-block; }
+.theme-toggle.icon-swap i { animation: theme-spin var(--dur-4) var(--ease-spring); }
+@keyframes theme-spin {
+  0% { transform: rotate(0) scale(1); }
+  50% { transform: rotate(180deg) scale(0.3); opacity: 0; }
+  100% { transform: rotate(180deg) scale(1); opacity: 1; }
+}
+
+/* ============================================================
+   4. Custom cursor ring (desktop, fine pointer only)
+   ============================================================ */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 2px solid rgb(79 70 229 / 0.75);
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgb(79 70 229 / 0.35);
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  opacity: 0;
+  transition: width var(--dur-3) var(--ease-out),
+              height var(--dur-3) var(--ease-out),
+              margin var(--dur-3) var(--ease-out),
+              background-color var(--dur-3) var(--ease-out),
+              opacity var(--dur-3) var(--ease);
+  will-change: transform;
+}
+.cursor-ring.visible { opacity: 1; }
+.cursor-ring.is-hover {
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  background: rgb(79 70 229 / 0.12);
+}
+@media (pointer: coarse) {
+  .cursor-ring { display: none; }
+}
+
+/* ============================================================
+   5. HERO — aurora, grain, spotlight, floats, rotating
+   headline, glass search, suggestions, live badge
+   ============================================================ */
+
+/* --- Aurora blobs --- */
+.hero-aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero-aurora .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.hero-aurora .b1 {
+  width: 55vmax; height: 55vmax;
+  left: -12%; top: -30%;
+  background: radial-gradient(circle, rgb(79 70 229 / 0.9), transparent 65%);
+  animation: drift-a 19s ease-in-out infinite alternate;
+}
+.hero-aurora .b2 {
+  width: 46vmax; height: 46vmax;
+  right: -14%; top: -12%;
+  background: radial-gradient(circle, rgb(124 58 237 / 0.85), transparent 65%);
+  animation: drift-b 23s ease-in-out infinite alternate;
+}
+.hero-aurora .b3 {
+  width: 40vmax; height: 40vmax;
+  left: 32%; bottom: -34%;
+  background: radial-gradient(circle, rgb(34 211 238 / 0.6), transparent 65%);
+  animation: drift-c 17s ease-in-out infinite alternate;
+}
+@keyframes drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(9%, 12%, 0) scale(1.15); }
+}
+@keyframes drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.1); }
+  to   { transform: translate3d(-11%, 14%, 0) scale(0.95); }
+}
+@keyframes drift-c {
+  from { transform: translate3d(0, 0, 0) scale(0.95); }
+  to   { transform: translate3d(-8%, -12%, 0) scale(1.2); }
+}
+
+/* --- Grain / noise overlay --- */
+.hero-grain {
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 0.9s steps(6) infinite;
+  will-change: transform;
+}
+@keyframes grain-shift {
+  0% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-3%, 2%, 0); }
+  40% { transform: translate3d(2%, -4%, 0); }
+  60% { transform: translate3d(-4%, -2%, 0); }
+  80% { transform: translate3d(3%, 4%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* --- Cursor spotlight --- */
+.hero-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-4) var(--ease);
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 35%),
+    rgb(255 255 255 / 0.13),
+    transparent 65%
+  );
+}
+.hero:hover .hero-spotlight { opacity: 1; }
+
+/* --- Floating decorative icons (parallax wrapper outside) --- */
+.float-decor {
+  position: absolute;
+  color: rgb(255 255 255 / 0.16);
+  pointer-events: none;
+  will-change: transform;
+}
+.float-decor .float-inner {
+  display: inline-block;
+  animation: float-y 6s ease-in-out infinite alternate;
+}
+.float-decor.f2 .float-inner { animation-duration: 7.5s; animation-delay: -2s; }
+.float-decor.f3 .float-inner { animation-duration: 5.4s; animation-delay: -3.5s; }
+.float-decor.f4 .float-inner { animation-duration: 8s; animation-delay: -1s; }
+.float-decor.f5 .float-inner { animation-duration: 6.6s; animation-delay: -4s; }
+@keyframes float-y {
+  from { transform: translateY(-10px) rotate(-4deg); }
+  to   { transform: translateY(12px) rotate(5deg); }
+}
+
+/* --- Live jobs badge --- */
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.4rem 0.95rem;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  margin-bottom: var(--space-5);
+}
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 0 rgb(74 222 128 / 0.7);
+  animation: live-pulse 1.6s ease-out infinite;
+}
+@keyframes live-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(74 222 128 / 0.7); }
+  100% { box-shadow: 0 0 0 9px rgb(74 222 128 / 0); }
+}
+
+/* --- Rotating headline word --- */
+.word-rotator {
+  display: inline-block;
+  vertical-align: bottom;
+  height: 1.15em;
+  overflow: hidden;
+  text-align: left;
+}
+.word-rotator .words {
+  display: flex;
+  flex-direction: column;
+  animation: word-cycle 9s cubic-bezier(0.77, 0, 0.18, 1) infinite;
+  will-change: transform;
+}
+.word-rotator .words span {
+  height: 1.15em;
+  line-height: 1.15em;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #a5b4fc, #22d3ee, #ff8a3d, #a5b4fc);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+@keyframes word-cycle {
+  0%, 26%    { transform: translateY(0); }
+  33%, 59%   { transform: translateY(-25%); }
+  66%, 92%   { transform: translateY(-50%); }
+  100%       { transform: translateY(-75%); }
+}
+@keyframes shimmer {
+  from { background-position: 0% 50%; }
+  to   { background-position: 300% 50%; }
+}
+
+/* --- Glassmorphism search bar --- */
+.hero-search {
+  position: relative;
+  background: linear-gradient(rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.14)) padding-box,
+              linear-gradient(120deg, rgb(165 180 252 / 0.7), rgb(34 211 238 / 0.7), rgb(255 138 61 / 0.7)) border-box;
+  border: 2px solid transparent;
+  box-shadow: 0 18px 45px rgb(15 23 42 / 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: box-shadow var(--dur-3) var(--ease),
+              transform var(--dur-3) var(--ease-out);
+}
+.hero-search:hover { transform: translateY(-2px); }
+.hero-search:focus-within {
+  background: linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.2)) padding-box,
+              linear-gradient(120deg, #4f46e5, #22d3ee, #ff8a3d, #4f46e5) border-box;
+  background-size: 100% 100%, 300% 100%;
+  animation: border-flow 2.4s linear infinite;
+  box-shadow: 0 22px 55px rgb(15 23 42 / 0.45), 0 0 0 4px rgb(79 70 229 / 0.25);
+}
+@keyframes border-flow {
+  from { background-position: 0 0, 0% 50%; }
+  to   { background-position: 0 0, 300% 50%; }
+}
+.hero-search .search-field i { color: rgb(255 255 255 / 0.75); }
+.hero-search .search-field input { color: #fff; }
+.hero-search .search-field input::placeholder { color: rgb(255 255 255 / 0.7); }
+.hero-search .search-field + .search-field { border-color: rgb(255 255 255 / 0.22); }
+@media (min-width: 640px) {
+  .hero-search .search-field + .search-field { border-left-color: rgb(255 255 255 / 0.22); }
+}
+
+/* --- Suggestion chips (pop in below the glass bar) --- */
+.search-block { max-width: 780px; margin: 0 auto var(--space-10); }
+.search-block .hero-search { margin-bottom: 0; }
+.search-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  min-height: 38px;
+}
+.search-suggestions .suggestion-chip {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.suggestion-chip:hover { background: rgb(255 255 255 / 0.28); }
+.suggestion-chip:active { transform: scale(0.96); }
+
+/* Entrance only when JS motion is active; otherwise fully visible */
+.js-motion .search-suggestions .suggestion-chip {
+  opacity: 0;
+  animation: chip-in var(--dur-4) var(--ease-spring) forwards;
+}
+.js-motion .search-suggestions .suggestion-chip:nth-child(1) { animation-delay: 0.45s; }
+.js-motion .search-suggestions .suggestion-chip:nth-child(2) { animation-delay: 0.55s; }
+.js-motion .search-suggestions .suggestion-chip:nth-child(3) { animation-delay: 0.65s; }
+.js-motion .search-suggestions .suggestion-chip:nth-child(4) { animation-delay: 0.75s; }
+.js-motion .search-suggestions .suggestion-chip:nth-child(5) { animation-delay: 0.85s; }
+@keyframes chip-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.9); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   6. Marquees — category chips + company logos
+   ============================================================ */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  /* no track gap — groups carry padding-right so the -50% loop is seamless */
+  animation: marquee var(--marquee-duration) linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track,
+.marquee.is-offscreen .marquee-track { animation-play-state: paused; }
+.marquee-group {
+  display: flex;
+  gap: var(--space-3);
+  padding-right: var(--space-3);
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee .chip { cursor: pointer; }
+
+/* Logo marquee variant */
+.marquee.logos .marquee-track { animation-duration: 32s; }
+.marquee.logos .marquee-group { gap: var(--space-12); padding-right: var(--space-12); }
+.company-logo {
+  transition: color var(--dur-3) var(--ease),
+              transform var(--dur-3) var(--ease-out),
+              opacity var(--dur-3) var(--ease);
+}
+.marquee.logos .company-logo:hover {
+  color: var(--color-primary-text);
+  opacity: 1;
+  transform: translateY(-4px);
+}
+
+/* ============================================================
+   7. Scroll reveals (gated on html.js-motion)
+   ============================================================ */
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition: opacity var(--dur-4) var(--ease-out),
+              transform var(--dur-4) var(--ease-out);
+}
+.js-motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+.js-motion [data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition: opacity var(--dur-4) var(--ease-out),
+              transform var(--dur-4) var(--ease-out);
+  transition-delay: calc(var(--stagger) * var(--i, 0));
+}
+.js-motion [data-reveal-stagger].is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   8. Job cards — shine sweep, ripple, tilt guard, bookmark pop
+   ============================================================ */
+.job-card { position: relative; overflow: hidden; }
+.job-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.job-card:hover::after { animation: shine-sweep 0.8s var(--ease-out); }
+@keyframes shine-sweep {
+  to { transform: translateX(120%); }
+}
+
+/* vanilla-tilt manages transform — neutralise hover lift when active,
+   and keep the reveal transition opacity-only so tilt stays snappy.
+   Tilt cards therefore fade in (no rise) to avoid fighting inline
+   transforms written by vanilla-tilt. */
+.js-motion .job-card[data-tilt]:hover { transform: none; }
+.js-motion .job-card[data-tilt] {
+  transform: none;
+  transition: opacity var(--dur-4) var(--ease-out);
+}
+.job-card[data-tilt] { will-change: transform; }
+
+/* Ripple on Apply */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.55);
+  transform: scale(0);
+  animation: ripple-out 0.6s var(--ease-out) forwards;
+  pointer-events: none;
+}
+@keyframes ripple-out {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* Bookmark pop + burst */
+.save-btn.pop i { animation: bookmark-pop var(--dur-4) var(--ease-spring); }
+@keyframes bookmark-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.45); }
+  100% { transform: scale(1); }
+}
+
+/* ============================================================
+   9. Flip cards — For Job Seekers / For Recruiters
+   ============================================================ */
+.flip-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+@media (min-width: 768px) {
+  .flip-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.flip-card {
+  perspective: 1400px;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s var(--ease-in-out);
+  will-change: transform;
+}
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+@media (hover: hover) and (pointer: fine) {
+  .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+  .flip-card.flipped:hover .flip-inner { transform: rotateY(0deg); }
+}
+/* Front face flows normally (card height = its content — nothing can
+   overflow); back face overlays it, rotated 180deg. */
+.flip-face {
+  position: relative;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+.flip-face.flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  background: linear-gradient(150deg, var(--color-hero-from), var(--color-hero-to));
+  border-color: transparent;
+  color: #fff;
+}
+.flip-face h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: var(--fs-xl);
+}
+.flip-face h3 .avatar { width: 38px; height: 38px; font-size: var(--fs-base); }
+.flip-face .steps { margin: 0; padding: 0; }
+.flip-face.flip-back h3 { color: #fff; }
+.flip-face.flip-back .flip-benefits li {
+  color: rgb(255 255 255 / 0.9);
+  font-size: var(--fs-sm);
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+.flip-face.flip-back .flip-benefits i { color: var(--color-accent); }
+.flip-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-primary-text);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  align-self: flex-start;
+}
+.flip-hint i { transition: transform var(--dur-3) var(--ease); }
+.flip-hint:hover i { transform: translateX(4px); }
+
+/* ============================================================
+   10. Testimonial carousel
+   ============================================================ */
+.carousel {
+  position: relative;
+  max-width: 780px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+.carousel:focus-visible { outline-offset: 6px; }
+.carousel-track {
+  display: flex;
+  transition: transform 0.6s var(--ease-in-out);
+  will-change: transform;
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  margin: 0;
+  padding: var(--space-8);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: left;
+}
+.carousel-slide blockquote {
+  margin: 0 0 var(--space-5);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  color: var(--color-text-body);
+}
+.carousel-person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.carousel-person .avatar { width: 46px; height: 46px; }
+.carousel-person .who strong { display: block; color: var(--color-text); }
+.carousel-person .who span { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.carousel-slide .stars { margin-bottom: var(--space-4); display: block; }
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+.carousel-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease-out);
+}
+.carousel-btn:hover { background: var(--color-surface-alt); transform: scale(1.08); }
+.carousel-dots { display: flex; gap: var(--space-2); }
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+  cursor: pointer;
+  transition: transform var(--dur-3) var(--ease-spring),
+              background-color var(--dur-3) var(--ease),
+              width var(--dur-3) var(--ease-out);
+}
+.carousel-dot[aria-current="true"] {
+  width: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+}
+
+/* ============================================================
+   11. Wave dividers (animated drift)
+   ============================================================ */
+.wave-divider {
+  line-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+.wave-divider svg {
+  display: block;
+  width: 200%;
+  height: clamp(48px, 7vw, 90px);
+}
+.wave-divider .wave-drift {
+  animation: wave-drift 16s linear infinite;
+  will-change: transform;
+}
+.wave-divider.is-offscreen .wave-drift { animation-play-state: paused; }
+@keyframes wave-drift {
+  to { transform: translateX(-1440px); }
+}
+.wave-hero { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 1; }
+.wave-hero path { fill: var(--color-bg); }
+.wave-footer path { fill: var(--color-hero-from); }
+.wave-footer { background: transparent; margin-bottom: -1px; }
+
+/* ============================================================
+   12. Magnetic buttons (JS moves transform; keep it snappy)
+   ============================================================ */
+[data-magnetic] {
+  transition: transform var(--dur-3) var(--ease-out);
+  will-change: transform;
+}
+
+/* ============================================================
+   13. Login — floating labels, 3D flip, shake, success check
+   ============================================================ */
+/* perspective lives on the card so .forms-flip (its direct child)
+   rotates in 3D; also establishes the containing block for the
+   absolutely positioned success overlay */
+.auth-card { position: relative; perspective: 1400px; }
+
+.forms-flip {
+  transform-style: preserve-3d;
+  transition: transform 0.22s var(--ease-in-out);
+  will-change: transform;
+}
+.forms-flip.flip-mid { transform: rotateY(90deg); }
+.forms-flip.flip-start {
+  transition: none;
+  transform: rotateY(-90deg);
+}
+
+/* Floating labels inside the auth card */
+.auth-card .field { position: relative; padding-top: 0.15rem; }
+.auth-card .field label {
+  position: absolute;
+  left: 0.9rem;
+  top: 0.95rem;
+  margin: 0;
+  padding: 0 0.3rem;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--fs-base);
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: top var(--dur-3) var(--ease-out),
+              transform var(--dur-3) var(--ease-out),
+              color var(--dur-3) var(--ease);
+}
+.auth-card .field input {
+  padding-top: 1.5rem;
+  padding-bottom: 0.45rem;
+}
+.auth-card .field:focus-within label,
+.auth-card .field:has(input:not(:placeholder-shown)) label {
+  top: 0.35rem;
+  transform: scale(0.75);
+  color: var(--color-primary-text);
+  font-weight: var(--fw-semibold);
+}
+.auth-card .field.has-error label { color: var(--color-error-ink); }
+
+/* Error shake */
+.auth-card.shake { animation: error-shake 0.45s var(--ease); }
+@keyframes error-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-9px); }
+  30% { transform: translateX(8px); }
+  45% { transform: translateX(-6px); }
+  60% { transform: translateX(5px); }
+  80% { transform: translateX(-3px); }
+}
+
+/* Success checkmark overlay (shown by login.js after registering) */
+.success-burst {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  backdrop-filter: blur(3px);
+  border-radius: var(--radius-lg);
+  animation: burst-in var(--dur-3) var(--ease-out);
+}
+.success-burst[hidden] { display: none; }
+.success-burst svg { width: 110px; height: 110px; }
+.success-burst .check-circle,
+.success-burst .check-mark {
+  fill: none;
+  stroke: var(--color-success);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: stroke-draw 0.55s var(--ease-out) 0.15s forwards;
+}
+.success-burst .check-mark { stroke-width: 7; animation-delay: 0.5s; }
+@keyframes burst-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   14. Tabs — sliding active pill
+   ============================================================ */
+.tab-list { position: relative; }
+.tab-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform var(--dur-4) var(--ease-out),
+              width var(--dur-4) var(--ease-out),
+              height var(--dur-4) var(--ease-out),
+              opacity var(--dur-3) var(--ease);
+}
+.tab-list.has-pill .tab-pill { opacity: 1; }
+.tab-list.has-pill .tab-btn { position: relative; z-index: 1; background: transparent; border-color: transparent; }
+.tab-list.has-pill .tab-btn:hover { background: rgb(255 255 255 / 0.14); color: var(--color-text); }
+.tab-list.has-pill .tab-btn[aria-selected="true"],
+.tab-list.has-pill .tab-btn.tab-active {
+  background: transparent;
+  border-color: transparent;
+  color: #fff;
+  box-shadow: none;
+}
+.tab-list.has-pill .tab-btn[aria-selected="true"] .tab-icon,
+.tab-list.has-pill .tab-btn.tab-active .tab-icon { color: #fff; }
+/* Panel cross-fade already exists as .tab-panel { animation: tab-fade } */
+
+/* ============================================================
+   15. Reviews — staggered entrance + star fill
+   ============================================================ */
+.review-card {
+  animation: rise-in var(--dur-4) var(--ease-out) both;
+}
+.review-card:nth-child(1) { animation-delay: 0ms; }
+.review-card:nth-child(2) { animation-delay: 70ms; }
+.review-card:nth-child(3) { animation-delay: 140ms; }
+.review-card:nth-child(4) { animation-delay: 210ms; }
+.review-card:nth-child(5) { animation-delay: 280ms; }
+.review-card:nth-child(6) { animation-delay: 350ms; }
+.review-card:nth-child(7) { animation-delay: 420ms; }
+.review-card:nth-child(8) { animation-delay: 490ms; }
+.review-card:nth-child(9) { animation-delay: 560ms; }
+.review-card:nth-child(10) { animation-delay: 630ms; }
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.review-card .stars i {
+  display: inline-block;
+  animation: star-pop 0.35s var(--ease-spring) both;
+}
+.review-card .stars i:nth-child(1) { animation-delay: 0.10s; }
+.review-card .stars i:nth-child(2) { animation-delay: 0.18s; }
+.review-card .stars i:nth-child(3) { animation-delay: 0.26s; }
+.review-card .stars i:nth-child(4) { animation-delay: 0.34s; }
+.review-card .stars i:nth-child(5) { animation-delay: 0.42s; }
+@keyframes star-pop {
+  from { opacity: 0; transform: scale(0.2) rotate(-30deg); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   16. Dashboard — progress bars
+   ============================================================ */
+.progress-list { display: grid; gap: var(--space-5); }
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-sm);
+}
+.progress-meta span { color: var(--color-text-muted); }
+.progress-meta strong { color: var(--color-text); font-weight: var(--fw-bold); }
+.progress-track {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-alt);
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  /* width comes from an inline style in the markup so the bar is
+     correct even if JS never runs; motion.js resets it to 0 and
+     animates up when the bar scrolls into view */
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-primary), #22d3ee);
+  transition: width 1s var(--ease-out);
+}
+.progress-bar.accent { background: linear-gradient(90deg, var(--color-accent), #fbbf24); }
+
+/* ============================================================
+   17. Off-screen pause for infinite loops
+   ============================================================ */
+.hero.is-offscreen .blob,
+.hero.is-offscreen .float-inner,
+.hero.is-offscreen .hero-grain,
+.hero.is-offscreen .words,
+.live-badge.is-offscreen .live-dot { animation-play-state: paused; }
+
+/* ============================================================
+   18. Reduced motion — final states immediately
+   (js/motion.js also skips adding html.js-motion, this belt-
+   and-braces CSS covers markup-driven animations.)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .preloader,
+  .cursor-ring { display: none !important; }
+
+  .marquee { -webkit-mask-image: none; mask-image: none; overflow: visible; }
+  .marquee-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+  .marquee-group[aria-hidden="true"] { display: none; }
+
+  .hero-aurora .blob,
+  .hero-grain,
+  .float-decor .float-inner,
+  .word-rotator .words,
+  .live-dot,
+  .wave-drift { animation: none !important; }
+
+  .js-motion [data-reveal],
+  .js-motion [data-reveal-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .review-card { animation: none !important; }
+  .review-card .stars i { animation: none !important; }
+  .flip-card:hover .flip-inner { transform: none !important; }
+  .job-card:hover::after { animation: none !important; }
+  .carousel-track { transition: none !important; }
+}

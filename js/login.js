@@ -41,11 +41,45 @@
     var currentRole = 'seeker';   // 'seeker' | 'recruiter'
     var isLoginView = true;       // true = login, false = register
 
+    /* --- Motion preferences (animation hooks are additive only) --- */
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var flipWrap = document.querySelector('.forms-flip');
+    var authCard = document.querySelector('.auth-card');
+
     /* ================= Helpers ================= */
 
     function showMessage(text, type) {
         messageBox.textContent = text;
         messageBox.className = 'message-box ' + type;
+        if (type === 'error') shakeCard();
+    }
+
+    /* Horizontal error shake on the auth card */
+    function shakeCard() {
+        if (reduceMotion || !authCard) return;
+        authCard.classList.remove('shake');
+        void authCard.offsetWidth; // restart the animation
+        authCard.classList.add('shake');
+        setTimeout(function () { authCard.classList.remove('shake'); }, 500);
+    }
+
+    /* SVG check overlay + confetti after a successful registration */
+    function celebrate() {
+        var burst = document.getElementById('success-burst');
+        if (burst) {
+            burst.hidden = false; // re-showing restarts the stroke draw
+            setTimeout(function () { burst.hidden = true; }, 1350);
+        }
+        if (!reduceMotion && typeof window.confetti === 'function') {
+            window.confetti({
+                particleCount: 110,
+                spread: 75,
+                startVelocity: 32,
+                origin: { y: 0.6 },
+                colors: ['#4f46e5', '#22d3ee', '#ff8a3d', '#a5b4fc'],
+                disableForReducedMotion: true
+            });
+        }
     }
 
     function hideMessage() {
@@ -92,6 +126,27 @@
     }
 
     function toggleForms() {
+        /* 3D flip: rotate to edge-on, swap the forms at the midpoint,
+           then rotate back from the other side. Without motion
+           preference support the swap happens instantly. */
+        if (flipWrap && !reduceMotion) {
+            flipWrap.classList.add('flip-mid');
+            setTimeout(function () {
+                applyFormSwap();
+                flipWrap.classList.add('flip-start');   // jump to -90deg, no transition
+                flipWrap.classList.remove('flip-mid');
+                requestAnimationFrame(function () {
+                    requestAnimationFrame(function () {
+                        flipWrap.classList.remove('flip-start'); // rotate back to 0
+                    });
+                });
+            }, 230);
+        } else {
+            applyFormSwap();
+        }
+    }
+
+    function applyFormSwap() {
         isLoginView = !isLoginView;
         loginFormContainer.classList.toggle('active', isLoginView);
         registerFormContainer.classList.toggle('active', !isLoginView);
@@ -197,7 +252,7 @@
         } else {
             setFieldError(document.getElementById('register-confirm-password'), false);
         }
-        if (!valid) return;
+        if (!valid) { shakeCard(); return; }
 
         try {
             var response = await fetch(API_URL + '/register', {
@@ -211,6 +266,7 @@
             if (response.ok) {
                 showMessage(data.message, 'success');
                 registerForm.reset();
+                celebrate();
                 setTimeout(function () { toggleForms(); }, 1500);
             } else {
                 showMessage(data.message || 'Registration failed.', 'error');
@@ -240,7 +296,7 @@
             setFieldError(document.getElementById('login-password'), true);
             valid = false;
         }
-        if (!valid) return;
+        if (!valid) { shakeCard(); return; }
 
         try {
             var response = await fetch(API_URL + '/login', {
